@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: company.founder,
+    jobTitle: 'Founder',
+    worksFor: { '@type': 'Organization', name: company.name },
+    address: { '@type': 'PostalAddress', addressLocality: company.locality, addressCountry: company.country },
+  },
+];
+---
+<Base
+  title="About"
+  og="about"
+  description="Karlion is a software company in Nanyuki, Kenya, founded by network and systems engineer Peter Karimi Waithaka."
+  jsonLd={ld}
+>
+  <div class="wrap page-head">
+    <h1>A software company at the foot of Mount Kenya</h1>
+    <p class="lede">
+      Karlion builds software, websites and network tools for Kenyan businesses. We are based in Nanyuki,
+      and we build for the way businesses here actually run.
+    </p>
+  </div>
+
+  <section class="section first" aria-labelledby="founder">
+    <div class="wrap"><div class="split">
+      <h2 id="founder">The founder</h2>
+      <div class="prose">
+        <p class="big">
+          {company.founder} started Karlion. By day he is a network and systems engineer on the NOC desk at
+          FRIC Technologies in Nanyuki, watching links, routers and outages.
+        </p>
+        <p>
+          Alongside that he builds software: business systems, automation and AI workflows, and websites for
+          local businesses. He also does the interface design himself, so the person who plans a screen is the
+          same person who builds it and answers the phone when something needs changing.
+        </p>
+        <p>
+          Network work shapes how Karlion builds. Connections drop, power cuts out, phones are older than
+          anyone would like. Software here has to keep working through all of that, so ours is built to.
+        </p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section tinted" aria-labelledby="why">
+    <div class="wrap"><div class="split">
+      <h2 id="why">Why Nanyuki</h2>
+      <div class="prose">
+        <p class="big">
+          Nanyuki sits on the equator in Laikipia, a market town serving farms, ranches, lodges, transport
+          firms and a busy building trade.
+        </p>
+        <p>
+          These are exactly the businesses our products are for: the shop that needs a till that works
+          offline, the landlord collecting rent by M-Pesa, the contractor looking for an excavator for three
+          days. Building here keeps us close to them, and to how things work outside Nairobi.
+        </p>
+        <p>
+          We work with clients anywhere in Kenya. Most of the work happens over WhatsApp and calls, and we can
+          meet in person around Nanyuki.
+        </p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" aria-labelledby="principles">
+    <div class="wrap"><div class="split">
+      <h2 id="principles">How we work</h2>
+      <dl class="principles">
+        <div>
+          <dt>Plain answers</dt>
+          <dd>If something is not ready, we say so. DukaFlow’s eTIMS integration is pending KRA approval, and the site says that too.</dd>
+        </div>
+        <div>
+          <dt>Built for real conditions</dt>
+          <dd>Slow connections, shared phones, power cuts and M-Pesa first. We design for them from the start.</dd>
+        </div>
+        <div>
+          <dt>Small and direct</dt>
+          <dd>You deal with the person building your system, not a chain of account managers.</dd>
+        </div>
+      </dl>
+    </div></div>
+  </section>
+</Base>
+
+<style>
+  .first {
+    padding-top: 0;
+  }
+  .split {
+    display: grid;
+    gap: 1.25rem 4rem;
+    border-top: 2px solid var(--ink);
+    padding-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  }
+  .tinted .split {
+    border-top: 0;
+    padding-top: 0;
+  }
+  @media (min-width: 60em) {
+    .split {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+  .split h2 {
+    font-size: var(--step-2);
+  }
+  .big {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .principles {
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 38em;
+  }
+  .principles dt {
+    font-weight: 680;
+    font-size: var(--step-1);
+  }
+  .principles dd {
+    margin: 0.3rem 0 0;
+    color: var(--stone);
+  }
+</style>

@@ -1,0 +1,324 @@
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2-variations'),
+    url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'),
+    url('/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Palette: limestone paper, ink, Laikipia forest, equator-sign yellow. */
+  --paper: #f4f5f0;
+  --paper-2: #e9ebe3;
+  --ink: #17211d;
+  --stone: #535c55;
+  --rule: #cfd4c8;
+  --forest: #1f4d3a;
+  --forest-deep: #173a2c;
+  --signal: #f3c623;
+  --on-forest: #eef1e8;
+  --on-forest-muted: #b9c6bb;
+
+  --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.1rem + 1.2vw, 1.875rem);
+  --step-3: clamp(1.875rem, 1.2rem + 2.4vw, 3rem);
+  --step-4: clamp(2.25rem, 1.1rem + 4.6vw, 5.25rem);
+
+  --gutter: clamp(1.25rem, 0.8rem + 2.4vw, 3rem);
+  --max: 76rem;
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+img {
+  display: block;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.032em;
+}
+h3 {
+  font-size: var(--step-1);
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-forest :focus-visible {
+  outline-color: var(--signal);
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--stone);
+  max-width: 38em;
+}
+.measure {
+  max-width: 36em;
+}
+.muted {
+  color: var(--stone);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--forest);
+  background: var(--forest);
+  color: var(--on-forest);
+  font: inherit;
+  font-weight: 620;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--forest-deep);
+  border-color: var(--forest-deep);
+}
+.btn--plain {
+  background: transparent;
+  color: var(--forest);
+}
+.btn--plain:hover {
+  background: var(--paper-2);
+  color: var(--forest-deep);
+}
+.btn--signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.btn--signal:hover {
+  background: #e6b812;
+  border-color: #e6b812;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Status markers carry real information: shipped or still being built. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--step--1);
+  font-weight: 560;
+  color: var(--stone);
+  white-space: nowrap;
+}
+.status::before {
+  content: '';
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--forest);
+}
+.status--development::before {
+  background: transparent;
+  border: 2px solid var(--stone);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+.section + .section {
+  padding-top: 0;
+}
+.section.tinted,
+.tinted + .section {
+  padding-top: var(--space-section);
+}
+.tinted {
+  background: var(--paper-2);
+}
+.section-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  max-width: 44rem;
+}
+
+.page-head {
+  padding-top: clamp(3rem, 2rem + 5vw, 6.5rem);
+  padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  display: grid;
+  gap: 1.25rem;
+}
+.page-head h1 {
+  max-width: 16ch;
+}
+
+.prose {
+  max-width: 38em;
+}
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose ul {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.ticks li {
+  position: relative;
+  padding-left: 1.4em;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.75em;
+  height: 2px;
+  background: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

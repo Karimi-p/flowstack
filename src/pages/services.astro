@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, services } from '../data/site';
+
+const steps = [
+  {
+    title: 'A conversation',
+    body: 'On WhatsApp, a call or in person in Nanyuki. You tell us how the work runs today and where it gets stuck.',
+  },
+  {
+    title: 'A written proposal',
+    body: 'What we will build, what it will not do, what it costs and when you will see it. Nothing starts until you agree.',
+  },
+  {
+    title: 'Build in short rounds',
+    body: 'You see working pieces early and often, on your own phone, and we adjust as we go.',
+  },
+  {
+    title: 'Hand-over and support',
+    body: 'Your staff are shown how to use it, you own your data, and we stay on call for fixes and changes.',
+  },
+];
+---
+<Base
+  title="Services"
+  og="services"
+  description="Business software, websites, MikroTik network and NOC services, and automation for Kenyan businesses, from Karlion in Nanyuki."
+>
+  <div class="wrap page-head">
+    <h1>Work we take on</h1>
+    <p class="lede">
+      Software, websites, networks and automation for businesses that need things to work on a Monday
+      morning, not just in a demo.
+    </p>
+  </div>
+
+  <section class="section svc-section" aria-label="Services">
+    <div class="wrap">
+      {services.map((s) => (
+        <article class="svc" id={s.slug} aria-labelledby={`${s.slug}-title`}>
+          <h2 id={`${s.slug}-title`}>{s.title}</h2>
+          <p>{s.body}</p>
+          <ul class="ticks">
+            {s.includes.map((i) => <li>{i}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section tinted" aria-labelledby="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how">How a project runs</h2>
+        <p class="lede">The same four steps whether it is a website or a full business system.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="start">
+    <div class="wrap start">
+      <h2 id="start">Have something in mind?</h2>
+      <div class="btn-row">
+        <a class="btn" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn--plain" href="/contact/">Use the contact form</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc-section {
+    padding-top: 0;
+  }
+  .svc {
+    display: grid;
+    gap: 1rem 4rem;
+    padding-block: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    border-top: 2px solid var(--ink);
+  }
+  @media (min-width: 60em) {
+    .svc {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+      align-items: start;
+    }
+  }
+  .svc h2 {
+    font-size: var(--step-2);
+    max-width: 16ch;
+  }
+  .svc > p {
+    max-width: 34em;
+  }
+  .svc .ticks {
+    color: var(--stone);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .steps li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+  }
+  .n {
+    font-size: var(--step-3);
+    font-weight: 760;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--forest);
+    font-variant-numeric: tabular-nums;
+  }
+  .start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>

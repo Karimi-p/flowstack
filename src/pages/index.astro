@@ -1,0 +1,429 @@
+---
+import Base from '../layouts/Base.astro';
+import Equator from '../components/Equator.astro';
+import ProductScreen from '../components/ProductScreen.astro';
+import { company, products, services, work } from '../data/site';
+
+const live = products.filter((p) => p.status === 'live');
+const building = products.filter((p) => p.status === 'development');
+const [lead, ...others] = live;
+---
+<Base title="Karlion" description={company.description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <h1>Software for the businesses that keep Kenya running.</h1>
+      <p class="lede hero-lede">
+        Karlion builds point-of-sale, rental, booking and network tools for shops, landlords, ISPs and
+        contractors. Made in Nanyuki, used wherever the connection is patchy and the work cannot wait.
+      </p>
+      <div class="btn-row hero-cta">
+        <a class="btn" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn--plain" href="/products/">See the products</a>
+      </div>
+    </div>
+    <Equator />
+    <div class="wrap">
+      <dl class="index">
+        <div>
+          <dt>In use</dt>
+          <dd>
+            {live.map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}
+          </dd>
+        </div>
+        <div>
+          <dt>Being built</dt>
+          <dd>
+            {building.map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="products-title">Our own products</h2>
+        <p class="lede">
+          We build and run these ourselves. The same work goes into what we build for clients.
+        </p>
+      </div>
+
+      <article class="lead-product">
+        <ProductScreen src={lead.screen} alt={lead.screenAlt} url={lead.demo} class="lead-screen" />
+        <div class="lead-copy">
+          <span class="status">Live</span>
+          <h3 class="product-name">{lead.name}</h3>
+          <p class="product-sum">{lead.summary}</p>
+          <p class="muted">{lead.intro}</p>
+          {lead.statusNote && <p class="note">{lead.statusNote}.</p>}
+          <div class="btn-row">
+            <a class="btn" href={`/products/${lead.slug}/`}>About {lead.name}</a>
+            {lead.demo && <a class="btn btn--plain" href={lead.demo} rel="noopener">Open the demo</a>}
+          </div>
+        </div>
+      </article>
+
+      <div class="pair">
+        {others.map((p) => (
+          <article class="pair-item">
+            <ProductScreen src={p.screen} alt={p.screenAlt} url={p.demo} />
+            <span class="status">Live</span>
+            <h3 class="product-name"><a href={`/products/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.summary}</p>
+            {p.demo && <p><a href={p.demo} rel="noopener">Open the {p.name} demo</a></p>}
+          </article>
+        ))}
+      </div>
+
+      <div class="building">
+        <h3>In development</h3>
+        <ul>
+          {building.map((p) => (
+            <li>
+              <a href={`/products/${p.slug}/`}>{p.name}</a>
+              <span>{p.summary}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">What we do for clients</h2>
+        <p class="lede">Four kinds of work, often in the same project.</p>
+      </div>
+      <div class="svc-grid">
+        {services.map((s) => (
+          <div class="svc">
+            <h3>{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="more"><a href="/services/">How we work and what each service includes</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Client work</h2>
+      </div>
+      <ul class="work-list">
+        {work.map((w) => (
+          <li>
+            <div>
+              <h3>{w.client}</h3>
+              <p class="muted">{w.sector}</p>
+            </div>
+            <p>{w.summary}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/work/">More about this work</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="founder-title">
+    <div class="wrap founder">
+      <h2 id="founder-title">Built by someone who keeps networks up for a living</h2>
+      <div class="measure">
+        <p>
+          Karlion was started by {company.founder}, a network and systems engineer who works a NOC desk in
+          Nanyuki. That means software that expects the link to drop, the power to cut and the shop to stay
+          open anyway.
+        </p>
+        <p><a href="/about/">About Karlion and why we are in Nanyuki</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta on-forest" aria-labelledby="cta-title">
+    <div class="wrap cta-grid">
+      <h2 id="cta-title">Tell us what slows your business down.</h2>
+      <div>
+        <p>
+          A short message is enough: what you do, what is taking too long, and how you handle it today. We
+          reply with a plain answer on whether we can help.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--signal" href={company.whatsapp} rel="noopener">WhatsApp {company.phoneDisplay}</a>
+          <a class="btn btn--ghost" href="/contact/">Send a message</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 1.5rem + 6vw, 7.5rem);
+  }
+  .hero-grid {
+    display: grid;
+    gap: 1.75rem 3rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero h1 {
+    font-size: clamp(2.375rem, 0.9rem + 6.2vw, 6.25rem);
+    max-width: 13.5ch;
+  }
+  @media (min-width: 80em) {
+    .hero h1 {
+      max-width: 17ch;
+    }
+  }
+  @media (min-width: 64em) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+    .hero h1 {
+      grid-column: 1 / -1;
+    }
+    .hero-cta {
+      justify-self: end;
+    }
+  }
+
+  .index {
+    margin: 1.75rem 0 0;
+    display: grid;
+    gap: 1rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), max-content));
+  }
+  .index div {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .index dt {
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
+  .index dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    font-weight: 620;
+  }
+  .index a {
+    text-decoration: none;
+  }
+  .index a:hover {
+    text-decoration: underline;
+  }
+
+  .product-name {
+    font-size: var(--step-2);
+    margin-top: 0.4rem;
+  }
+  .product-name a {
+    text-decoration: none;
+  }
+  .product-name a:hover {
+    text-decoration: underline;
+  }
+
+  .lead-product {
+    display: grid;
+    gap: 2rem 3.5rem;
+    align-items: center;
+  }
+  @media (min-width: 60em) {
+    .lead-product {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+  .lead-copy {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .lead-copy .product-name {
+    font-size: var(--step-3);
+  }
+  .lead-copy p + p {
+    margin-top: 0;
+  }
+  .product-sum {
+    font-size: var(--step-1);
+    font-weight: 560;
+    line-height: 1.4;
+  }
+  .note {
+    font-size: var(--step--1);
+    padding: 0.45rem 0.75rem;
+    border-left: 3px solid var(--signal);
+    background: var(--paper-2);
+  }
+  .lead-copy .btn-row {
+    margin-top: 0.5rem;
+  }
+
+  .pair {
+    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    display: grid;
+    gap: 3rem clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  @media (min-width: 48em) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pair-item {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .pair-item :global(.screen) {
+    margin-bottom: 1rem;
+  }
+  .pair-item p + p {
+    margin-top: 0;
+  }
+
+  .building {
+    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    border-top: 2px solid var(--ink);
+    padding-top: 1.25rem;
+    display: grid;
+    gap: 1rem 3rem;
+  }
+  @media (min-width: 48em) {
+    .building {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+  .building h3 {
+    font-size: var(--step-0);
+  }
+  .building ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .building li {
+    display: grid;
+    gap: 0.15rem 2rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .building li:first-child {
+    padding-top: 0;
+  }
+  @media (min-width: 40em) {
+    .building li {
+      grid-template-columns: 13rem 1fr;
+    }
+  }
+  .building a {
+    font-weight: 650;
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .building span {
+    color: var(--stone);
+  }
+
+  .svc-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 1rem + 3vw, 4.5rem);
+  }
+  @media (min-width: 48em) {
+    .svc-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .svc {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+  }
+  .svc p {
+    max-width: 34em;
+  }
+  .more {
+    margin-top: 2.5rem;
+    font-weight: 600;
+  }
+
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .work-list li {
+    display: grid;
+    gap: 0.75rem 3rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 48em) {
+    .work-list li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .work-list h3 {
+    font-size: var(--step-2);
+  }
+  .work-list li p {
+    max-width: 36em;
+  }
+  .work-list h3 + p {
+    margin-top: 0.35rem;
+  }
+
+  .founder {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  @media (min-width: 60em) {
+    .founder {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    }
+  }
+  .founder h2 {
+    max-width: 18ch;
+  }
+
+  .cta {
+    background: var(--forest);
+    color: var(--on-forest);
+    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  .cta-grid {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  @media (min-width: 60em) {
+    .cta-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: start;
+    }
+  }
+  .cta h2 {
+    max-width: 14ch;
+  }
+  .cta p {
+    color: var(--on-forest-muted);
+    max-width: 34em;
+    margin-bottom: 1.75rem;
+  }
+  .btn--ghost {
+    background: transparent;
+    border-color: var(--on-forest-muted);
+    color: var(--on-forest);
+  }
+  .btn--ghost:hover {
+    background: var(--forest-deep);
+    border-color: var(--on-forest);
+  }
+</style>
