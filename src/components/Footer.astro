@@ -1,0 +1,109 @@
+---
+import Wordmark from './Wordmark.astro';
+import { company, nav, products } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-forest">
+  <div class="wrap grid">
+    <div class="intro">
+      <Wordmark class="foot-mark" />
+      <p>Software, websites and networks, built in Nanyuki for businesses across Kenya.</p>
+      <p class="coords">Nanyuki, {company.coordinates.label}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2>Company</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Products</h2>
+      <ul>
+        {products.map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Talk to us</h2>
+      <ul>
+        <li><a href={company.whatsapp} rel="noopener">WhatsApp {company.phoneDisplay}</a></li>
+        <li><a href={`tel:${company.phoneE164}`}>Call {company.phoneDisplay}</a></li>
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>&copy; {year} {company.name}. Nanyuki, Kenya.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest-deep);
+    color: var(--on-forest);
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+  .grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .intro {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1rem;
+    max-width: 26rem;
+  }
+  @media (min-width: 64em) {
+    .grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    }
+    .intro {
+      grid-column: auto;
+    }
+  }
+  .intro :global(.foot-mark) {
+    width: 9rem;
+    color: var(--on-forest);
+    margin-bottom: 0.5rem;
+  }
+  .intro p {
+    margin: 0;
+    color: var(--on-forest-muted);
+  }
+  .coords {
+  }
+  h2 {
+    font-size: var(--step-0);
+    letter-spacing: 0;
+    margin-bottom: 0.9rem;
+    color: var(--on-forest);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  a {
+    color: var(--on-forest-muted);
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.2rem;
+  }
+  a:hover {
+    color: var(--on-forest);
+    text-decoration: underline;
+  }
+  .legal {
+    margin-top: 3.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid rgb(238 241 232 / 0.16);
+    font-size: var(--step--1);
+    color: var(--on-forest-muted);
+  }
+</style>

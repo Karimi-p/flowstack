@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+<Base title="Privacy" description="How the Karlion website handles your information: no trackers, no cookies, and contact details used only to reply to you.">
+  <div class="wrap page-head">
+    <h1>Privacy</h1>
+    <p class="lede">The short version: this site does not track you, and we use what you send us only to reply.</p>
+  </div>
+  <div class="wrap prose body">
+    <h2>What this site collects</h2>
+    <p>
+      This website sets no cookies and runs no analytics, advertising or tracking scripts. Our hosting provider
+      keeps standard server logs (such as IP address, time and page requested) for security and to keep the
+      site running.
+    </p>
+
+    <h2>When you contact us</h2>
+    <p>
+      If you use the contact form, WhatsApp, phone or email, we receive what you choose to send: usually your
+      name, phone number, email address, business name and message. We use it to reply to you and to discuss
+      the work you asked about. We do not sell it or share it for marketing.
+    </p>
+    <p>
+      Depending on how the form is set up, your message is sent either through your own email app or to a
+      form-handling service that passes it on to us by email.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>
+      We keep enquiries for as long as we are talking with you, and for a reasonable time afterwards in case
+      you come back to us. Ask us to delete your details at any time.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Under Kenya’s Data Protection Act, 2019 you can ask what information we hold about you, ask us to correct
+      it, or ask us to delete it. Email <a href={`mailto:${company.email}`}>{company.email}</a> or call
+      {' '}<a href={`tel:${company.phoneE164}`}>{company.phoneDisplay}</a>.
+    </p>
+
+    <h2>Our products</h2>
+    <p>
+      DukaFlow, RentFlow, AscendX and our other products have their own terms and privacy information. This
+      page covers this website only.
+    </p>
+
+    <p class="muted updated">Last updated December 2026.</p>
+  </div>
+</Base>
+
+<style>
+  .body {
+    padding-bottom: var(--space-section);
+  }
+  .body h2:first-child {
+    margin-top: 0;
+  }
+  .updated {
+    margin-top: 2.5rem;
+    font-size: var(--step--1);
+  }
+</style>
