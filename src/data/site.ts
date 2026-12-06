@@ -3,18 +3,18 @@ export const company = {
   legalName: 'Karlion',
   tagline: 'Software for the businesses that keep Kenya running.',
   description:
-    'Karlion is a software company in Nanyuki, Kenya. We build business software, websites, network monitoring and automation for shops, landlords, ISPs and contractors.',
+    'Karlion is a software company in Nairobi, Kenya. We build business software, websites, network monitoring and automation for shops, landlords, ISPs and contractors.',
   founder: 'Peter Karimi Waithaka',
   email: 'karimipeter350@gmail.com',
   phoneDisplay: '+254 769 234 247',
   phoneE164: '+254769234247',
   whatsapp: 'https://wa.me/254769234247',
-  locality: 'Nanyuki',
-  region: 'Laikipia County',
+  locality: 'Nairobi',
+  region: 'Nairobi County',
   country: 'KE',
   countryName: 'Kenya',
-  // Nanyuki sits just north of the equator.
-  coordinates: { lat: 0.0167, lng: 37.0742, label: '0°01′N 37°04′E' },
+  // Nairobi city centre.
+  coordinates: { lat: -1.2864, lng: 36.8172, label: '1°17′S 36°49′E' },
 };
 
 export type ProductStatus = 'live' | 'development';
