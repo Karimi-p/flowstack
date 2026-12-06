@@ -1,21 +1,20 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { company, nav, products } from '../data/site';
+import { company, footerNav, products } from '../data/site';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer on-forest">
+<footer class="site-footer dark">
   <div class="wrap grid">
     <div class="intro">
       <Wordmark class="foot-mark" />
-      <p>Software, websites and networks, built in Nairobi for businesses across Kenya.</p>
-      <p class="coords">Nairobi, {company.coordinates.label}</p>
+      <p>Software, AI agents and networks, built in Nairobi for businesses across Kenya.</p>
+      <p class="coords mono">Nairobi, {company.coordinates.label}</p>
     </div>
 
     <nav aria-label="Footer">
       <h2>Company</h2>
       <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href="/privacy/">Privacy</a></li>
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
@@ -32,19 +31,20 @@ const year = new Date().getFullYear();
         <li><a href={company.whatsapp} rel="noopener">WhatsApp {company.phoneDisplay}</a></li>
         <li><a href={`tel:${company.phoneE164}`}>Call {company.phoneDisplay}</a></li>
         <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><a href="/journal/rss.xml">Journal RSS feed</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap legal">
     <p>&copy; {year} {company.name}. Nairobi, Kenya.</p>
+    <p>No trackers, no cookies on this site.</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background: var(--forest-deep);
-    color: var(--on-forest);
     padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    border-top: 1px solid var(--line-dark);
   }
   .grid {
     display: grid;
@@ -56,6 +56,7 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 1rem;
     max-width: 26rem;
+    align-content: start;
   }
   @media (min-width: 64em) {
     .grid {
@@ -75,6 +76,7 @@ const year = new Date().getFullYear();
     color: var(--on-forest-muted);
   }
   .coords {
+    font-size: 0.875rem;
   }
   h2 {
     font-size: var(--step-0);
@@ -87,23 +89,31 @@ const year = new Date().getFullYear();
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.2rem;
   }
   a {
     color: var(--on-forest-muted);
     text-decoration: none;
     display: inline-block;
-    padding-block: 0.2rem;
+    padding-block: 0.3rem;
   }
   a:hover {
     color: var(--on-forest);
     text-decoration: underline;
+    text-decoration-color: var(--signal);
   }
   .legal {
     margin-top: 3.5rem;
     padding-block: 1.5rem 2rem;
-    border-top: 1px solid rgb(239 238 246 / 0.16);
+    border-top: 1px solid var(--line-dark);
     font-size: var(--step--1);
     color: var(--on-forest-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+  .legal p + p {
+    margin-top: 0;
   }
 </style>

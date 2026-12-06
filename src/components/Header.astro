@@ -1,10 +1,10 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { nav } from '../data/site';
+import { company, nav } from '../data/site';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
-<header class="site-header">
+<header class="site-header dark">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Karlion, home">
       <Wordmark class="brand-mark" title="Karlion" />
@@ -18,6 +18,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
           </li>
         ))}
       </ul>
+      <a class="btn btn--signal talk" href="/contact/" aria-current={isCurrent('/contact/') ? 'page' : undefined}>Talk to us</a>
     </nav>
 
     <details class="nav-narrow">
@@ -34,6 +35,10 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
             </li>
           ))}
         </ul>
+        <div class="narrow-cta">
+          <a class="btn btn--signal" href="/contact/">Talk to us</a>
+          <a class="btn btn--ghost" href={company.whatsapp} rel="noopener">WhatsApp</a>
+        </div>
       </nav>
     </details>
   </div>
@@ -41,7 +46,9 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--rule);
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--line-dark);
   }
   .bar {
     display: flex;
@@ -54,33 +61,44 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   .brand {
     display: block;
     padding-block: 0.5rem;
-    color: var(--ink);
+    color: var(--on-forest);
   }
   .brand :global(.brand-mark) {
-    width: 7.5rem;
+    width: 7.25rem;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .nav-wide ul {
+  .nav-wide {
     display: flex;
+    align-items: center;
     gap: clamp(1rem, 0.2rem + 2vw, 2.25rem);
   }
-  .nav-wide a,
-  .nav-narrow a {
+  .nav-wide ul {
+    display: flex;
+    gap: clamp(0.9rem, 0.1rem + 1.6vw, 1.9rem);
+  }
+  .nav-wide ul a,
+  .nav-narrow ul a {
+    color: var(--on-forest);
     text-decoration: none;
     font-weight: 540;
     padding-block: 0.5rem;
     display: inline-block;
   }
-  .nav-wide a:hover,
-  .nav-narrow a:hover {
+  .nav-wide ul a:hover,
+  .nav-narrow ul a:hover {
     text-decoration: underline;
+    text-decoration-color: var(--signal);
   }
-  a[aria-current='page'] {
+  ul a[aria-current='page'] {
     box-shadow: inset 0 -3px 0 var(--signal);
+  }
+  .talk {
+    min-height: 2.6rem;
+    padding: 0.5rem 1rem;
   }
 
   .nav-narrow {
@@ -106,28 +124,34 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     left: 0;
     right: 0;
     top: 100%;
-    z-index: 5;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    padding: 0.5rem var(--gutter) 1.25rem;
+    background: var(--forest-deep);
+    border-bottom: 1px solid var(--line-dark);
+    padding: 0.5rem var(--gutter) 1.5rem;
+    box-shadow: 0 30px 40px -20px rgb(0 0 0 / 0.5);
   }
   .nav-narrow li {
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line-dark);
   }
   .nav-narrow li:first-child {
     border-top: 0;
   }
-  .nav-narrow nav a {
+  .nav-narrow ul a {
     display: block;
     padding-block: 0.8rem;
     font-size: var(--step-1);
   }
-  .nav-narrow nav a[aria-current='page'] {
+  .nav-narrow ul a[aria-current='page'] {
     box-shadow: inset 4px 0 0 var(--signal);
     padding-left: 0.9rem;
   }
+  .narrow-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
 
-  @media (max-width: 47.99em) {
+  @media (max-width: 63.99em) {
     .nav-wide {
       display: none;
     }

@@ -1,0 +1,318 @@
+---
+// The hero's working example: one enquiry going through an agent, with a person approving before anything is sent.
+// The steps are always in the page; motion only reveals them in order. Reduced motion shows them all at once.
+const steps = [
+  {
+    time: '09:14',
+    who: 'Website',
+    title: 'Enquiry arrives',
+    detail: 'Quote request: forklift for 3 days, Industrial Area.',
+  },
+  {
+    time: '09:14',
+    who: 'Agent',
+    title: 'Agent drafts a reply',
+    detail: 'Checks the job, saves the lead with a score, writes an 84-word reply.',
+  },
+  {
+    time: '09:21',
+    who: 'Person',
+    title: 'A person approves it',
+    detail: 'Read in Slack, one word changed, approved.',
+    gate: true,
+  },
+  {
+    time: '09:21',
+    who: 'Mailbox',
+    title: 'Sent',
+    detail: 'From the company’s own address, not a bulk sender.',
+  },
+  {
+    time: '09:21',
+    who: 'CRM',
+    title: 'Logged in the CRM',
+    detail: 'Reply saved on the lead. Follow-up due on day 4 unless they answer.',
+  },
+];
+---
+<figure class="run is-playing" data-agent-run aria-labelledby="run-title">
+  <div class="run-head">
+    <p id="run-title" class="run-title">How an agent run works</p>
+    <p class="run-sub">An example with made-up details</p>
+  </div>
+  <ol class="steps">
+    {steps.map((s) => (
+      <li class:list={['step', { 'step--gate': s.gate }]}>
+        <span class="dot" aria-hidden="true"></span>
+        <div class="body">
+          <p class="meta">
+            <span class="time mono">{s.time}</span>
+            <span class:list={['who', `who--${s.who.toLowerCase()}`]}>{s.who}</span>
+          </p>
+          <p class="title">
+            {s.title}
+            {s.gate && (
+              <span class="gate" aria-hidden="true">
+                <span class="gate-wait">Waiting</span>
+                <span class="gate-ok">Approved</span>
+              </span>
+            )}
+          </p>
+          <p class="detail">{s.detail}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="run-foot">
+    <p>Nothing leaves without a person’s approval.</p>
+    <button class="replay" type="button" hidden data-replay>Play again</button>
+  </div>
+</figure>
+
+<script>
+  for (const run of document.querySelectorAll<HTMLElement>('[data-agent-run]')) {
+    const button = run.querySelector<HTMLButtonElement>('[data-replay]');
+    if (!button) continue;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      run.classList.remove('is-playing');
+      void run.offsetWidth; // restart the CSS animations
+      run.classList.add('is-playing');
+    });
+  }
+</script>
+
+<style>
+  .run {
+    margin: 0;
+    background: var(--forest);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-lg);
+    color: var(--on-forest);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+    overflow: hidden;
+  }
+  .run-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 1rem 1.25rem 0.9rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .run-title {
+    font-weight: 680;
+  }
+  .run-sub {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--on-forest-muted);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 1.1rem 1.25rem 0.4rem;
+    position: relative;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+  }
+  /* the rail between dots */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(0.625rem - 1px);
+    top: 1.35rem;
+    bottom: -0.1rem;
+    width: 2px;
+    background: rgb(184 186 211 / 0.22);
+  }
+  .dot {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    border-radius: 50%;
+    border: 2px solid var(--signal);
+    background: var(--forest);
+    position: relative;
+    z-index: 1;
+  }
+  .step--gate .dot {
+    background: var(--signal);
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--on-forest-muted);
+  }
+  .time {
+    font-size: 0.8125rem;
+  }
+  .who {
+    padding: 0.05rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid rgb(184 186 211 / 0.35);
+    line-height: 1.4;
+  }
+  .who--agent {
+    border-color: rgb(232 180 34 / 0.6);
+    color: var(--signal);
+  }
+  .who--person {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .title {
+    margin-top: 0.2rem;
+    font-weight: 660;
+    line-height: 1.3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+  }
+  .detail {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--on-forest-muted);
+  }
+  .gate {
+    display: inline-grid;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .gate > span {
+    grid-area: 1 / 1;
+    padding: 0.05rem 0.45rem;
+    border-radius: 4px;
+  }
+  .gate-wait {
+    border: 1px dashed var(--signal);
+    color: var(--signal);
+  }
+  .gate-ok {
+    background: rgb(232 180 34 / 0.16);
+    color: var(--signal);
+    opacity: 0;
+  }
+  .run-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--line-dark);
+    background: rgb(0 0 0 / 0.12);
+    font-size: 0.9375rem;
+  }
+  .replay {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--on-forest);
+    background: transparent;
+    border: 1px solid rgb(184 186 211 / 0.45);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.8rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+  .replay:hover {
+    border-color: var(--on-forest);
+  }
+  .replay:focus-visible {
+    outline-color: var(--signal);
+  }
+
+  /* The one orchestrated moment on the site: each step lights up in order, the approval waits, then the rest
+     follows. Text stays readable throughout; only the dot and the title colour change. */
+  .is-playing .step .dot {
+    animation: dot-on 360ms ease both;
+  }
+  .is-playing .step .title {
+    animation: title-on 360ms ease both;
+  }
+  .is-playing .step:nth-child(1) :is(.dot, .title) { animation-delay: 300ms; }
+  .is-playing .step:nth-child(2) :is(.dot, .title) { animation-delay: 1100ms; }
+  .is-playing .step:nth-child(3) .title { animation-delay: 1900ms; }
+  .is-playing .step:nth-child(4) :is(.dot, .title) { animation-delay: 4300ms; }
+  .is-playing .step:nth-child(5) :is(.dot, .title) { animation-delay: 5000ms; }
+  .is-playing .step--gate .dot {
+    animation: dot-on 360ms ease 1900ms both, wait-pulse 800ms ease-in-out 2300ms 2;
+  }
+  .is-playing .gate-wait {
+    animation: fade-out 200ms ease 3900ms both;
+  }
+  .is-playing .gate-ok {
+    animation: fade-in 200ms ease 3900ms both;
+  }
+  .gate-ok {
+    opacity: 1;
+  }
+  .is-playing .gate-ok {
+    opacity: 0;
+  }
+  .gate-wait {
+    opacity: 0;
+  }
+  .is-playing .gate-wait {
+    opacity: 1;
+  }
+
+  @keyframes dot-on {
+    from {
+      border-color: rgb(184 186 211 / 0.4);
+      background-color: var(--forest);
+      transform: scale(0.8);
+    }
+  }
+  @keyframes title-on {
+    from {
+      color: var(--on-forest-muted);
+    }
+  }
+  @keyframes wait-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(232 180 34 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgb(232 180 34 / 0);
+    }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-playing .step .dot,
+    .is-playing .step .title {
+      animation: none;
+    }
+    .is-playing .gate-wait {
+      animation: none;
+      opacity: 0;
+    }
+    .is-playing .gate-ok {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>
