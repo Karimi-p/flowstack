@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import AgentRun from '../components/AgentRun.astro';
+import ApprovalLoop from '../components/ApprovalLoop.astro';
+import { agents, clientAgentTypes, company } from '../data/site';
+
+const groups = [
+  { title: 'The Youngstar lead engine', note: 'Built in n8n for Youngstar Lifting Services, a crane and forklift hire company in Nairobi. The CRM is the client’s own Supabase database.', items: agents.filter((a) => a.where === 'Youngstar Lifting Services') },
+  { title: 'Inside our products', note: 'Assistants that live in the apps their users already open.', items: agents.filter((a) => a.where !== 'Youngstar Lifting Services') },
+];
+---
+<Base
+  title="Our AI agents"
+  og="agents"
+  description="The AI agents Karlion runs for clients and in its own products: what each one does, what it touches, where a person approves, and the guardrails around it."
+>
+  <section class="dark intro-band" aria-labelledby="agents-h">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <h1 id="agents-h">Our AI agents</h1>
+        <p class="lede">
+          An agent here is a small program that uses a language model for the parts that need reading or writing, and
+          ordinary code for everything else. Ours find leads, draft emails, chase follow-ups, answer questions and
+          write the daily brief.
+        </p>
+        <p class="lede">
+          They do the legwork. A person approves anything that goes out. Everything is logged. Client data stays in the
+          client’s own database.
+        </p>
+      </div>
+      <AgentRun />
+    </div>
+  </section>
+
+  <section class="band dark dark--sapphire" aria-labelledby="loop-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="loop-h">The approval loop</h2>
+        <p class="lede">The same five steps for every agent, whether it writes an email or proposes a change to your stock.</p>
+      </div>
+      <ApprovalLoop />
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['band', { 'band--shade': gi === 1 }]} aria-labelledby={`g-${gi}`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`g-${gi}`}>{g.title}</h2>
+          <p class="lede">{g.note}</p>
+        </div>
+        <div class="cards">
+          {g.items.map((a) => (
+            <article class="agent" id={a.slug} aria-labelledby={`${a.slug}-h`}>
+              <header>
+                <h3 id={`${a.slug}-h`}>{a.name}</h3>
+                <p class="job">{a.job}</p>
+              </header>
+              <dl class="facts">
+                <div>
+                  <dt>Started by</dt>
+                  <dd>{a.trigger}</dd>
+                </div>
+                <div>
+                  <dt>Touches</dt>
+                  <dd>
+                    <ul>{a.touches.map((t) => <li>{t}</li>)}</ul>
+                  </dd>
+                </div>
+                <div class="gate">
+                  <dt>Where a person decides</dt>
+                  <dd>{a.approval}</dd>
+                </div>
+                <div>
+                  <dt>Guardrails</dt>
+                  <dd>
+                    <ul class="ticks">{a.guardrails.map((t) => <li>{t}</li>)}</ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Runs in</dt>
+                  <dd class="mono runs">{a.runs}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="band dark" aria-labelledby="client-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="client-h">Agents we build for clients</h2>
+        <p class="lede">
+          Built on your data, in your tools, with the approval step where your team already works: Slack, WhatsApp or
+          email.
+        </p>
+      </div>
+      <ul class="kinds">
+        {clientAgentTypes.map((k) => (
+          <li>
+            <h3>{k.title}</h3>
+            <p>{k.body}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-row cta-row">
+        <a class="btn btn--signal" href={`${company.whatsapp}?text=${encodeURIComponent('Hello Karlion, I would like to talk about an AI agent for my business.')}`} rel="noopener">Talk about an agent</a>
+        <a class="btn btn--ghost" href="/journal/our-agents-draft-people-decide/">Read how the lead engine works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="wont-h">
+    <div class="wrap wont-grid">
+      <div>
+        <h2 id="wont-h">What we will not do</h2>
+        <p class="lede">These are not settings. They are how we build.</p>
+      </div>
+      <ul class="wont">
+        <li>
+          <h3>No agent sends money</h3>
+          <p>Agents can prepare an invoice or a payment reminder. Moving money is always a person’s action.</p>
+        </li>
+        <li>
+          <h3>No agent signs or agrees anything</h3>
+          <p>Quotes, contracts and commitments go out under a person’s name, with a person’s approval.</p>
+        </li>
+        <li>
+          <h3>No agent messages your customers on its own</h3>
+          <p>Every email, WhatsApp or SMS to a customer is approved first. Internal briefs to your own team are the only exception.</p>
+        </li>
+        <li>
+          <h3>No training on your data</h3>
+          <p>Your records are used to do the task in front of the agent, then stay in your database. We do not use them to train models.</p>
+        </li>
+        <li>
+          <h3>No instructions taken from the content it reads</h3>
+          <p>
+            Emails and web pages an agent reads are treated as data, not orders. Nothing an agent produces takes effect
+            without a person’s approval or a check in ordinary code against what it is allowed to do.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro-band {
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem);
+  }
+  .intro-grid {
+    display: grid;
+    gap: 3rem 4rem;
+    align-items: center;
+  }
+  @media (min-width: 64em) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+  .intro-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .intro-copy h1 {
+    margin-bottom: 0.5rem;
+  }
+  .intro-copy .lede + .lede {
+    margin-top: 0;
+    color: var(--on-forest);
+  }
+
+  .cards {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 64em) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .agent {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--ink);
+    border-radius: 4px;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .band--shade .agent {
+    background: var(--paper);
+  }
+  .agent h3 {
+    font-size: var(--step-2);
+  }
+  .job {
+    margin-top: 0.6rem;
+    font-size: var(--step-0);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .facts > div {
+    display: grid;
+    gap: 0.25rem 1.25rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 40em) {
+    .facts > div {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+  }
+  .facts dt {
+    font-weight: 650;
+    font-size: var(--step--1);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+  .facts ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+  .facts .ticks {
+    padding-left: 0;
+    gap: 0.35rem;
+  }
+  .gate {
+    background: var(--signal-soft);
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+    border-top-color: transparent !important;
+    border-radius: 4px;
+  }
+  .runs {
+    font-size: 0.875rem;
+  }
+
+  .kinds {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0 clamp(2rem, 1rem + 3vw, 4rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .kinds li {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line-dark);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .kinds p {
+    color: var(--on-forest-muted);
+  }
+  .cta-row {
+    margin-top: 2.5rem;
+  }
+
+  .wont-grid {
+    display: grid;
+    gap: 2rem 5rem;
+  }
+  @media (min-width: 60em) {
+    .wont-grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+  }
+  .wont-grid h2 {
+    margin-bottom: 1rem;
+  }
+  .wont {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 3px solid var(--ink);
+  }
+  .wont li {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: 0.4rem;
+  }
+  .wont p {
+    color: var(--stone);
+    max-width: 38em;
+  }
+</style>

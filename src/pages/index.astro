@@ -1,117 +1,232 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Equator from '../components/Equator.astro';
-import ProductScreen from '../components/ProductScreen.astro';
-import { company, products, services, work } from '../data/site';
+import AgentRun from '../components/AgentRun.astro';
+import Screen from '../components/Screen.astro';
+import { agents, closeUps, company, products, proof, work } from '../data/site';
+import { faq } from '../data/faq';
+import { formatDate, getPosts, readingMinutes } from '../lib/journal';
 
-const live = products.filter((p) => p.status === 'live');
-const building = products.filter((p) => p.status === 'development');
-const [lead, ...others] = live;
+const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
+const duka = bySlug('dukaflow');
+const noc = bySlug('micro-noc');
+const nms = bySlug('nanyuki-machinery');
+const others = products.filter((p) => !['dukaflow', 'micro-noc', 'nanyuki-machinery'].includes(p.slug));
+const posts = (await getPosts()).slice(0, 3);
+const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
 ---
 <Base title="Karlion" description={company.description}>
-  <section class="hero">
+  <section class="hero dark" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
-      <h1>Software for the businesses that keep Kenya running.</h1>
-      <p class="lede hero-lede">
-        Karlion builds point-of-sale, rental, booking and network tools for shops, landlords, ISPs and
-        contractors. Made in Nairobi, used wherever the connection is patchy and the work cannot wait.
-      </p>
-      <div class="btn-row hero-cta">
-        <a class="btn" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
-        <a class="btn btn--plain" href="/products/">See the products</a>
+      <div class="hero-copy">
+        <h1 id="hero-title">Software, AI agents and networks for Kenyan businesses.</h1>
+        <p class="lede">
+          Karlion is an engineering company in Nairobi. We build and run our own products for shops, landlords,
+          ISPs and contractors, and AI agents that do the legwork while a person approves what goes out.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--signal" href={company.whatsapp} rel="noopener">Talk to us on WhatsApp</a>
+          <a class="btn btn--ghost" href="/products/">See the products</a>
+        </div>
+        <p class="hero-link"><a class="text-link" href="/agents/">How our agents work</a></p>
+      </div>
+      <div class="hero-run">
+        <AgentRun />
       </div>
     </div>
-    <Equator />
-    <div class="wrap">
-      <dl class="index">
-        <div>
-          <dt>In use</dt>
-          <dd>
-            {live.map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}
-          </dd>
+
+    <div class="stage-band">
+      <div class="wrap">
+        <div class="stage">
+          <Screen class="stage-back" shot={noc.shots[0]} host="micro-noc, simulator mode" tone="dark" eager sizes="(min-width: 64em) 48rem, 85vw" />
+          <Screen class="stage-front" shot={duka.shots[0]} host={duka.host} eager sizes="(min-width: 64em) 40rem, 75vw" />
         </div>
-        <div>
-          <dt>Being built</dt>
-          <dd>
-            {building.map((p) => <a href={`/products/${p.slug}/`}>{p.name}</a>)}
-          </dd>
-        </div>
-      </dl>
+        <p class="stage-note">
+          Real screens from Micro-NOC in simulator mode and the DukaFlow demo shop. The data in them is labelled sample
+          data.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="products-title">
+  <section class="band pillars-band" aria-labelledby="pillars-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="products-title">Our own products</h2>
+      <h2 id="pillars-title" class="visually-hidden">What we do</h2>
+      <div class="pillars">
+        <article class="pillar">
+          <h3><a href="/products/">Products</a></h3>
+          <p>
+            Point of sale, rentals, bookings, machinery hire and network monitoring. We build them, run them and fix
+            them, so we know what it takes to keep software working on a Monday morning.
+          </p>
+          <p class="pillar-fact"><span class="mono">3</span> live, <span class="mono">3</span> in development</p>
+        </article>
+        <article class="pillar">
+          <h3><a href="/agents/">AI agents</a></h3>
+          <p>
+            Agents that find leads, draft replies, chase follow-ups and write the morning brief. They do the legwork;
+            a person approves anything that reaches a customer.
+          </p>
+          <p class="pillar-fact"><span class="mono">{agents.length}</span> agents built into our products and client work</p>
+        </article>
+        <article class="pillar">
+          <h3><a href="/services/#networks">Networks</a></h3>
+          <p>
+            MikroTik routing, monitoring and outage response from an engineer who works a NOC desk every day. Our
+            software expects the link to drop, because we see it drop.
+          </p>
+          <p class="pillar-fact">Built on daily NOC work</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--shade" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="products-title">Products we build and run</h2>
         <p class="lede">
-          We build and run these ourselves. The same work goes into what we build for clients.
+          Every screenshot here is the real product, running in its demo or simulator mode. Where we only have a
+          drawing, we say so.
         </p>
       </div>
 
-      <article class="lead-product">
-        <ProductScreen src={lead.screen} alt={lead.screenAlt} url={lead.demo} class="lead-screen" />
-        <div class="lead-copy">
-          <span class="status">Live</span>
-          <h3 class="product-name">{lead.name}</h3>
-          <p class="product-sum">{lead.summary}</p>
-          <p class="muted">{lead.intro}</p>
-          {lead.statusNote && <p class="note">{lead.statusNote}.</p>}
+      <article class="feature" aria-labelledby="p-duka">
+        <div class="feature-media">
+          <Screen shot={duka.shots[1]} host={duka.host} sizes="(min-width: 60em) 46rem, 100vw" />
+          <figure class="closeup closeup--receipt">
+            <Picture src={closeUps.receipt.image} alt={closeUps.receipt.alt} formats={['avif', 'webp']} widths={[240, 451]} sizes="14rem" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="feature-copy">
+          <span class="status">Live, one pilot shop</span>
+          <h3 id="p-duka" class="feature-name">{duka.name}</h3>
+          <p class="feature-sum">{duka.summary}</p>
+          <ul class="ticks">
+            <li>Sales taken offline wait on the phone and are sent later, never twice</li>
+            <li>Totals, VAT and stock worked out in the database, in whole cents</li>
+            <li>Receipts say they are not tax invoices until KRA signs one</li>
+          </ul>
           <div class="btn-row">
-            <a class="btn" href={`/products/${lead.slug}/`}>About {lead.name}</a>
-            {lead.demo && <a class="btn btn--plain" href={lead.demo} rel="noopener">Open the demo</a>}
+            <a class="btn" href="/products/dukaflow/">About DukaFlow</a>
+            <a class="btn btn--plain" href="https://dukaflow-kappa.vercel.app/demo" rel="noopener">Try the demo shop</a>
           </div>
         </div>
       </article>
 
-      <div class="pair">
-        {others.map((p) => (
-          <article class="pair-item">
-            <ProductScreen src={p.screen} alt={p.screenAlt} url={p.demo} />
-            <span class="status">Live</span>
-            <h3 class="product-name"><a href={`/products/${p.slug}/`}>{p.name}</a></h3>
-            <p>{p.summary}</p>
-            {p.demo && <p><a href={p.demo} rel="noopener">Open the {p.name} demo</a></p>}
-          </article>
-        ))}
-      </div>
+      <article class="feature feature--flip" aria-labelledby="p-noc">
+        <div class="feature-media">
+          <Screen shot={noc.shots[1]} host="micro-noc, simulator mode" tone="dark" sizes="(min-width: 60em) 46rem, 100vw" />
+          <figure class="closeup closeup--noc">
+            <Picture src={closeUps.attention.image} alt={closeUps.attention.alt} formats={['avif', 'webp']} widths={[240, 460]} sizes="15rem" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="feature-copy">
+          <span class="status status--development">In development</span>
+          <h3 id="p-noc" class="feature-name">{noc.name}</h3>
+          <p class="feature-sum">{noc.summary}</p>
+          <ul class="ticks">
+            <li>Forty dropped subscribers on one radio become one incident</li>
+            <li>Slow clients behind a full uplink fold into the congestion alert</li>
+            <li>Read-only router access; passwords encrypted at rest</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="/products/micro-noc/">About Micro-NOC</a>
+            <a class="btn btn--plain" href="/journal/watching-200-subscribers/">How the alerting works</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="building">
-        <h3>In development</h3>
-        <ul>
-          {building.map((p) => (
-            <li>
-              <a href={`/products/${p.slug}/`}>{p.name}</a>
-              <span>{p.summary}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <article class="feature" aria-labelledby="p-nms">
+        <div class="feature-media">
+          <Screen shot={nms.shots[1]} host="nanyuki-machinery, demo mode" sizes="(min-width: 60em) 46rem, 100vw" />
+          <figure class="closeup closeup--price">
+            <Picture src={closeUps.price.image} alt={closeUps.price.alt} formats={['avif', 'webp']} widths={[340, 680]} sizes="20rem" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <div class="feature-copy">
+          <span class="status status--development">In development</span>
+          <h3 id="p-nms" class="feature-name">{nms.name}</h3>
+          <p class="feature-sum">{nms.summary}</p>
+          <ul class="ticks">
+            <li>Hire, operator and transport priced before the request, then locked</li>
+            <li>M-Pesa deposit only after the owner accepts</li>
+            <li>Kiswahili and English; works on low-cost phones</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="/products/nanyuki-machinery/">About Nanyuki Machinery</a>
+          </div>
+        </div>
+      </article>
+
+      <ul class="more-products">
+        {others.map((p) => (
+          <li>
+            <span class:list={['status', `status--${p.status}`]}>{p.status === 'live' ? 'Live' : 'In development'}</span>
+            <a href={`/products/${p.slug}/`}>{p.name}</a>
+            <span class="muted">{p.summary}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="section tinted" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-title">What we do for clients</h2>
-        <p class="lede">Four kinds of work, often in the same project.</p>
+  <section class="band dark agents-band" aria-labelledby="agents-title">
+    <div class="wrap agents-grid">
+      <div class="agents-copy">
+        <h2 id="agents-title">AI agents that do the legwork. People decide.</h2>
+        <p class="lede">
+          We have built seven agents into our own products and client work, from a prospect finder for a crane-hire company
+          to a shop assistant inside DukaFlow. Every one follows the same rules.
+        </p>
+        <a class="btn btn--signal" href="/agents/">Meet the agents</a>
       </div>
-      <div class="svc-grid">
-        {services.map((s) => (
-          <div class="svc">
-            <h3>{s.title}</h3>
-            <p class="muted">{s.body}</p>
+      <ol class="rules">
+        <li>
+          <h3>Agents draft</h3>
+          <p>They search, read, score and write the first version. That is most of the hours.</p>
+        </li>
+        <li>
+          <h3>A person approves</h3>
+          <p>Nothing reaches a customer, moves money or signs anything without a person saying yes.</p>
+        </li>
+        <li>
+          <h3>Everything is logged</h3>
+          <p>What was found, drafted, approved and sent, with who and when.</p>
+        </li>
+        <li>
+          <h3>Your data stays yours</h3>
+          <p>It stays in your database. We do not train models on it.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band proof-band" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="proof-title">Engineering you can check</h2>
+        <p class="lede">
+          Test counts from each product’s own suite, run on 7 December 2026. We publish numbers we can show, and none
+          we cannot.
+        </p>
+      </div>
+      <dl class="proof">
+        {proof.map((p) => (
+          <div>
+            <dt>{p.label}</dt>
+            <dd class="mono figure">{p.figure}</dd>
           </div>
         ))}
-      </div>
-      <p class="more"><a href="/services/">How we work and what each service includes</a></p>
+      </dl>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="work-title">
+  <section class="band band--shade" aria-labelledby="work-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head section-head--split">
         <h2 id="work-title">Client work</h2>
+        <p class="lede">A short list, and all of it real.</p>
       </div>
       <ul class="work-list">
         {work.map((w) => (
@@ -120,35 +235,60 @@ const [lead, ...others] = live;
               <h3>{w.client}</h3>
               <p class="muted">{w.sector}</p>
             </div>
-            <p>{w.summary}</p>
+            <div>
+              <p>{w.summary}</p>
+              <p class="work-tags">{w.delivered.join(', ')}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <p class="more"><a href="/work/">More about this work</a></p>
+      <p class="more"><a class="text-link" href="/work/">More about this work</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="founder-title">
-    <div class="wrap founder">
-      <h2 id="founder-title">Built by someone who keeps networks up for a living</h2>
-      <div class="measure">
-        <p>
-          Karlion was started by {company.founder}, a network and systems engineer who works a NOC desk.
-          That means software that expects the link to drop, the power to cut and the shop to stay
-          open anyway.
-        </p>
-        <p><a href="/about/">About Karlion and why we are in Nairobi</a></p>
+  <section class="band" aria-labelledby="journal-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="journal-title">From the journal</h2>
+        <p class="lede">How we build things, written by the people who build them.</p>
+      </div>
+      <ul class="posts">
+        {posts.map((post) => (
+          <li>
+            <p class="post-meta"><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time>, {readingMinutes(post.body)} min read</p>
+            <h3><a href={`/journal/${post.id}/`}>{post.data.title}</a></h3>
+            <p class="muted">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="text-link" href="/journal/">All journal posts</a></p>
+    </div>
+  </section>
+
+  <section class="band band--shade" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 id="faq-title">Questions we get asked</h2>
+        <p class="more"><a class="text-link" href="/faq/">All questions and answers</a></p>
+      </div>
+      <div class="faq-list">
+        {homeQuestions.map((q) => (
+          <details>
+            <summary>{q.q}</summary>
+            <div class="answer">{q.a.map((para) => <p>{para}</p>)}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="cta on-forest" aria-labelledby="cta-title">
+  <section class="cta dark dark--sapphire" aria-labelledby="cta-title">
     <div class="wrap cta-grid">
       <h2 id="cta-title">Tell us what slows your business down.</h2>
       <div>
         <p>
-          A short message is enough: what you do, what is taking too long, and how you handle it today. We
-          reply with a plain answer on whether we can help.
+          A short message is enough: what you do, what is taking too long, and how you handle it today. We reply with a
+          plain answer on whether we can help.
         </p>
         <div class="btn-row">
           <a class="btn btn--signal" href={company.whatsapp} rel="noopener">WhatsApp {company.phoneDisplay}</a>
@@ -160,205 +300,307 @@ const [lead, ...others] = live;
 </Base>
 
 <style>
+  /* Hero */
   .hero {
-    padding-top: clamp(3rem, 1.5rem + 6vw, 7.5rem);
+    padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);
   }
   .hero-grid {
     display: grid;
-    gap: 1.75rem 3rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero h1 {
-    font-size: clamp(2.375rem, 0.9rem + 6.2vw, 6.25rem);
-    max-width: 13.5ch;
-  }
-  @media (min-width: 80em) {
-    .hero h1 {
-      max-width: 17ch;
-    }
+    gap: 3rem;
+    align-items: center;
   }
   @media (min-width: 64em) {
     .hero-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
+      gap: 4rem;
     }
-    .hero h1 {
-      grid-column: 1 / -1;
-    }
-    .hero-cta {
+  }
+  .hero-copy {
+    display: grid;
+    gap: 1.6rem;
+    justify-items: start;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 1.1rem + 4.6vw, 4.75rem);
+    max-width: 15ch;
+  }
+  .hero-link {
+    font-size: var(--step-0);
+  }
+  .hero-run {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+  @media (min-width: 64em) {
+    .hero-run {
       justify-self: end;
     }
   }
 
-  .index {
-    margin: 1.75rem 0 0;
+  .stage-band {
+    margin-top: clamp(3.5rem, 2rem + 5vw, 6rem);
+    background: linear-gradient(to bottom, var(--forest-deep) 0 58%, var(--paper) 58% 100%);
+  }
+  .stage {
     display: grid;
-    gap: 1rem 3rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), max-content));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .index div {
-    display: grid;
-    gap: 0.2rem;
+  .stage :global(.stage-back) {
+    grid-column: 1 / 11;
+    grid-row: 1;
   }
-  .index dt {
-    font-size: var(--step--1);
-    color: var(--stone);
+  .stage :global(.stage-front) {
+    grid-column: 4 / 13;
+    grid-row: 1;
+    margin-top: 32%;
+    z-index: 1;
   }
-  .index dd {
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.1rem;
-    font-weight: 620;
-  }
-  .index a {
-    text-decoration: none;
-  }
-  .index a:hover {
-    text-decoration: underline;
-  }
-
-  .product-name {
-    font-size: var(--step-2);
-    margin-top: 0.4rem;
-  }
-  .product-name a {
-    text-decoration: none;
-  }
-  .product-name a:hover {
-    text-decoration: underline;
-  }
-
-  .lead-product {
-    display: grid;
-    gap: 2rem 3.5rem;
-    align-items: center;
-  }
-  @media (min-width: 60em) {
-    .lead-product {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  @media (min-width: 48em) {
+    .stage :global(.stage-back) {
+      grid-column: 1 / 9;
+    }
+    .stage :global(.stage-front) {
+      grid-column: 6 / 13;
+      margin-top: 16%;
     }
   }
-  .lead-copy {
+  .stage-note {
+    color: var(--stone);
+    font-size: var(--step--1);
+    padding-block: 1rem 0;
+    max-width: 44em;
+  }
+
+  /* Pillars */
+  .pillars-band {
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem) clamp(4rem, 3rem + 3vw, 6rem);
+  }
+  .pillars {
     display: grid;
-    gap: 0.9rem;
-    justify-items: start;
+    gap: 2.5rem clamp(2rem, 1rem + 3vw, 4rem);
   }
-  .lead-copy .product-name {
-    font-size: var(--step-3);
+  @media (min-width: 56em) {
+    .pillars {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  .lead-copy p + p {
+  .pillar {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    border-top: 3px solid var(--ink);
+    padding-top: 1.25rem;
+  }
+  .pillar h3 {
+    font-size: var(--step-2);
+  }
+  .pillar h3 a {
+    text-decoration: none;
+  }
+  .pillar h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .pillar p + p {
     margin-top: 0;
   }
-  .product-sum {
+  .pillar-fact {
+    font-weight: 600;
+    color: var(--ink);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pillar-fact .mono {
+    font-weight: 700;
+  }
+
+  /* Product features */
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .feature + .feature {
+    margin-top: clamp(4.5rem, 3rem + 5vw, 8rem);
+  }
+  @media (min-width: 60em) {
+    .feature {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .feature--flip {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .feature--flip .feature-media {
+      order: 2;
+    }
+  }
+  .feature-media {
+    position: relative;
+    padding-bottom: 3rem;
+  }
+  .closeup {
+    position: absolute;
+    bottom: 0;
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    box-shadow: 0 30px 50px -24px rgb(21 23 58 / 0.55);
+    background: #fff;
+  }
+  .closeup :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .closeup--receipt {
+    right: -0.5rem;
+    width: min(38%, 14rem);
+    bottom: -1rem;
+  }
+  .closeup--noc {
+    left: -0.5rem;
+    width: min(40%, 15rem);
+    border-color: rgb(184 186 211 / 0.3);
+  }
+  .closeup--price {
+    right: -0.5rem;
+    width: min(55%, 20rem);
+  }
+  @media (max-width: 40em) {
+    .closeup {
+      display: none;
+    }
+    .feature-media {
+      padding-bottom: 0;
+    }
+  }
+  .feature-copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .feature-copy p + p {
+    margin-top: 0;
+  }
+  .feature-name {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
+  }
+  .feature-sum {
     font-size: var(--step-1);
-    font-weight: 560;
-    line-height: 1.4;
+    line-height: 1.45;
   }
-  .note {
-    font-size: var(--step--1);
-    padding: 0.45rem 0.75rem;
-    border-left: 3px solid var(--signal);
-    background: var(--paper-2);
-  }
-  .lead-copy .btn-row {
+  .feature-copy .btn-row {
     margin-top: 0.5rem;
   }
 
-  .pair {
-    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  .more-products {
+    list-style: none;
+    margin: clamp(4.5rem, 3rem + 5vw, 7rem) 0 0;
+    padding: 0;
+    border-top: 3px solid var(--ink);
+  }
+  .more-products li {
     display: grid;
-    gap: 3rem clamp(2rem, 1rem + 3vw, 4rem);
+    gap: 0.25rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
   }
   @media (min-width: 48em) {
-    .pair {
-      grid-template-columns: 1fr 1fr;
+    .more-products li {
+      grid-template-columns: 10rem 12rem 1fr;
     }
   }
-  .pair-item {
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
-  }
-  .pair-item :global(.screen) {
-    margin-bottom: 1rem;
-  }
-  .pair-item p + p {
-    margin-top: 0;
+  .more-products a {
+    font-weight: 680;
+    font-size: var(--step-1);
   }
 
-  .building {
-    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-    border-top: 2px solid var(--ink);
-    padding-top: 1.25rem;
+  /* Agents band */
+  .agents-grid {
     display: grid;
-    gap: 1rem 3rem;
+    gap: 3rem clamp(2rem, 1rem + 4vw, 6rem);
   }
-  @media (min-width: 48em) {
-    .building {
-      grid-template-columns: 14rem 1fr;
+  @media (min-width: 60em) {
+    .agents-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: start;
     }
   }
-  .building h3 {
-    font-size: var(--step-0);
+  .agents-copy {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
   }
-  .building ul {
+  .rules {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-  .building li {
     display: grid;
-    gap: 0.15rem 2rem;
-    padding-block: 0.9rem;
+    gap: 0;
+    counter-reset: rule;
+  }
+  .rules li {
+    counter-increment: rule;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line-dark);
+  }
+  .rules li::before {
+    content: counter(rule);
+    grid-row: 1 / 3;
+    font-family: var(--mono);
+    font-size: var(--step-2);
+    color: var(--signal);
+    line-height: 1;
+  }
+  .rules h3 {
+    font-size: var(--step-1);
+  }
+  .rules p {
+    color: var(--on-forest-muted);
+  }
+
+  /* Proof */
+  .proof {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    border-top: 3px solid var(--ink);
+  }
+  .proof div {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.5rem 0;
     border-bottom: 1px solid var(--rule);
   }
-  .building li:first-child {
-    padding-top: 0;
-  }
-  @media (min-width: 40em) {
-    .building li {
-      grid-template-columns: 13rem 1fr;
-    }
-  }
-  .building a {
-    font-weight: 650;
-    font-size: var(--step-1);
-    line-height: 1.3;
-  }
-  .building span {
+  .proof dt {
     color: var(--stone);
+    max-width: 15em;
+  }
+  .proof dd {
+    margin: 0;
+    order: -1;
+  }
+  .figure {
+    font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
-  .svc-grid {
-    display: grid;
-    gap: 2.5rem clamp(2rem, 1rem + 3vw, 4.5rem);
-  }
-  @media (min-width: 48em) {
-    .svc-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .svc {
-    border-top: 1px solid var(--ink);
-    padding-top: 1.1rem;
-    display: grid;
-    gap: 0.6rem;
-    align-content: start;
-  }
-  .svc p {
-    max-width: 34em;
-  }
-  .more {
-    margin-top: 2.5rem;
-    font-weight: 600;
-  }
-
+  /* Work */
   .work-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
   }
   .work-list li {
     display: grid;
@@ -374,30 +616,108 @@ const [lead, ...others] = live;
   .work-list h3 {
     font-size: var(--step-2);
   }
-  .work-list li p {
-    max-width: 36em;
-  }
   .work-list h3 + p {
     margin-top: 0.35rem;
   }
-
-  .founder {
-    display: grid;
-    gap: 1.5rem 4rem;
+  .work-list li p {
+    max-width: 38em;
   }
-  @media (min-width: 60em) {
-    .founder {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  .work-tags {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+  .more {
+    margin-top: 2rem;
+  }
+
+  /* Journal */
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  @media (min-width: 56em) {
+    .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .founder h2 {
-    max-width: 18ch;
+  .posts li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    border-top: 3px solid var(--signal);
+    padding-top: 1.1rem;
+  }
+  .posts h3 {
+    font-size: var(--step-2);
+  }
+  .posts h3 a {
+    text-decoration: none;
+  }
+  .posts h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .post-meta {
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
+  .posts p + p,
+  .posts h3 + p {
+    margin-top: 0;
   }
 
+  /* FAQ teaser */
+  .faq-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 1rem + 4vw, 6rem);
+  }
+  @media (min-width: 60em) {
+    .faq-grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+  }
+  .faq-list {
+    border-top: 3px solid var(--ink);
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    font-weight: 660;
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--stone);
+    flex: none;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  .answer {
+    padding-bottom: 1.25rem;
+    max-width: 40em;
+  }
+
+  /* CTA */
   .cta {
-    background: var(--forest);
-    color: var(--on-forest);
-    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+    padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
   }
   .cta-grid {
     display: grid;
@@ -416,14 +736,5 @@ const [lead, ...others] = live;
     color: var(--on-forest-muted);
     max-width: 34em;
     margin-bottom: 1.75rem;
-  }
-  .btn--ghost {
-    background: transparent;
-    border-color: var(--on-forest-muted);
-    color: var(--on-forest);
-  }
-  .btn--ghost:hover {
-    background: var(--forest-deep);
-    border-color: var(--on-forest);
   }
 </style>

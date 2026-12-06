@@ -2,6 +2,7 @@
 
 Usage: python3 scripts/make-og.py   (needs: pip install playwright && playwright install chromium)
 """
+import os
 import pathlib
 import tempfile
 from playwright.sync_api import sync_playwright
@@ -12,17 +13,27 @@ FONT = (PUBLIC / "fonts" / "schibsted-grotesk-latin-wght-normal.woff2").as_uri()
 WORDMARK = (PUBLIC / "karlion-wordmark.svg").as_uri()
 
 PAGES = {
-    "default": ("Software for the businesses that keep Kenya running.", "Nairobi, Kenya"),
-    "products": ("Products we build and run", "DukaFlow, RentFlow, AscendX, Micro-NOC, Nanyuki Machinery"),
-    "services": ("Software, websites, networks and automation", "Services"),
+    "default": ("Software, AI agents and networks for Kenyan businesses.", "Nairobi, Kenya"),
+    "products": ("Products we build and run", "DukaFlow, RentFlow, AscendX, Micro-NOC, Nanyuki Machinery, Nanyuki Fundi"),
+    "agents": ("Our AI agents draft. People decide.", "What each agent does, what it touches and where a person approves"),
+    "services": ("Software, AI agents, networks and websites", "Services"),
     "work": ("Client work", "Youngstar Lifting Services, Esther Jael Sau"),
-    "about": ("A Nairobi software company that builds for all of Kenya", "About Karlion"),
+    "about": ("A Nairobi engineering company that builds for all of Kenya", "About Karlion"),
     "contact": ("Talk to us", "WhatsApp +254 769 234 247"),
-    "dukaflow": ("DukaFlow", "Sales, stock, customers, receipts and invoicing for Kenyan shops."),
-    "rentflow": ("RentFlow", "Rental property management with M-Pesa rent collection."),
+    "faq": ("Questions and answers", "Quotes, ownership, hosting, M-Pesa, eTIMS and AI agents"),
+    "security": ("Security and trust", "How Karlion handles data"),
+    "journal": ("Journal", "Engineering notes from Karlion"),
+    "dukaflow": ("DukaFlow", "Sales, stock, customers and receipts for Kenyan shops, with a till that works offline."),
+    "rentflow": ("RentFlow", "Rental property management with M-Pesa rent records."),
     "ascendx": ("AscendX", "Adventure and cycling trip booking across Kenya."),
     "micro-noc": ("Micro-NOC", "MikroTik network monitoring for ISPs. In development."),
-    "nanyuki-machinery": ("Nanyuki Machinery", "Farm and construction equipment hire for Laikipia. In development."),
+    "nanyuki-machinery": ("Nanyuki Machinery", "Farm and construction machinery hire for Laikipia. In development."),
+    "nanyuki-fundi": ("Nanyuki Fundi", "Request a checked fundi in Nanyuki. In development."),
+    "journal-offline-till": ("A till that keeps selling when the internet drops", "Journal, DukaFlow"),
+    "journal-etims": ("Wiring KRA eTIMS before approval", "Journal, DukaFlow"),
+    "journal-micro-noc": ("Watching 200 subscribers on MikroTik without drowning in alerts", "Journal, Micro-NOC"),
+    "journal-agents": ("Our AI agents draft. People decide.", "Journal, AI agents"),
+    "journal-laikipia": ("Booking a tractor by WhatsApp: designing for Laikipia", "Journal, Nanyuki Machinery and Nanyuki Fundi"),
 }
 
 TEMPLATE = """<!doctype html><html><head><style>
@@ -46,11 +57,11 @@ ICON = """<!doctype html><html><body style="margin:0"><svg xmlns="http://www.w3.
 <circle cx="47" cy="15" r="5.5" fill="#E8B422"/></svg></body></html>"""
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
     page = browser.new_page(viewport={"width": 1200, "height": 630})
     (PUBLIC / "og").mkdir(exist_ok=True)
     for slug, (title, sub) in PAGES.items():
-        size = 88 if len(title) < 30 else 72
+        size = 88 if len(title) < 30 else (72 if len(title) < 50 else 62)
         tmp = pathlib.Path(tempfile.gettempdir()) / "karlion-og.html"
         tmp.write_text(TEMPLATE.format(font=FONT, wordmark=WORDMARK, title=title, sub=sub, size=size), encoding="utf-8")
         page.goto(tmp.as_uri())

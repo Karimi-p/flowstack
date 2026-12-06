@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+import { allQuestions, faq } from '../data/faq';
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: allQuestions.map((q) => ({
+      '@type': 'Question',
+      name: q.q,
+      acceptedAnswer: { '@type': 'Answer', text: q.a.join(' ') },
+    })),
+  },
+];
+---
+<Base
+  title="Questions and answers"
+  og="faq"
+  description="How Karlion quotes, how long projects take, who owns the code and data, hosting, M-Pesa and eTIMS, support, and how AI agents are kept safe."
+  jsonLd={ld}
+>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>Questions and answers</h1>
+      <p class="lede">
+        Straight answers to what people ask before working with us. If yours is not here, ask it on WhatsApp.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap layout band">
+    <nav class="toc" aria-label="Topics">
+      <ul>
+        {faq.map((g) => (
+          <li><a href={`#${g.group.toLowerCase().replace(/\W+/g, '-')}`}>{g.group}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="groups">
+      {faq.map((g) => (
+        <section aria-labelledby={g.group.toLowerCase().replace(/\W+/g, '-')}>
+          <h2 id={g.group.toLowerCase().replace(/\W+/g, '-')}>{g.group}</h2>
+          {g.items.map((q) => (
+            <details id={q.id}>
+              <summary>{q.q}</summary>
+              <div class="answer">
+                {q.a.map((para) => <p>{para}</p>)}
+                {q.id === 'agents-safe' && <p><a href="/agents/">See every agent we run and its guardrails</a></p>}
+              </div>
+            </details>
+          ))}
+        </section>
+      ))}
+      <div class="ask">
+        <h2>Still have a question?</h2>
+        <div class="btn-row">
+          <a class="btn" href={company.whatsapp} rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn--plain" href="/contact/">Send a message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 2rem 5rem;
+  }
+  @media (min-width: 60em) {
+    .layout {
+      grid-template-columns: 14rem minmax(0, 46rem);
+    }
+    .toc {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+    }
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  @media (min-width: 60em) {
+    .toc ul {
+      display: grid;
+      border-left: 3px solid var(--ink);
+      padding-left: 1rem;
+    }
+  }
+  .toc a {
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .groups {
+    display: grid;
+    gap: 3.5rem;
+  }
+  .groups h2 {
+    font-size: var(--step-2);
+    padding-bottom: 0.9rem;
+    border-bottom: 3px solid var(--ink);
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    font-weight: 660;
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--stone);
+    flex: none;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  .answer {
+    padding-bottom: 1.4rem;
+    max-width: 40em;
+  }
+  .answer a {
+    font-weight: 600;
+    text-decoration-color: var(--signal);
+  }
+  .ask {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ask h2 {
+    border: 0;
+    padding: 0;
+  }
+</style>

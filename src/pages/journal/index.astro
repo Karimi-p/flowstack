@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, readingMinutes } from '../../lib/journal';
+
+const posts = await getPosts();
+const [lead, ...rest] = posts;
+---
+<Base
+  title="Journal"
+  og="journal"
+  description="Engineering notes from Karlion: offline point of sale, KRA eTIMS, MikroTik monitoring, AI agents with human approval, and designing for Laikipia."
+>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>Journal</h1>
+      <p class="lede">
+        Notes on how we build: what we decided, why, and what is still unfinished. Written by Peter Karimi Waithaka.
+      </p>
+      <p class="rss"><a href="/journal/rss.xml">Follow by RSS</a></p>
+    </div>
+  </div>
+
+  <section class="band" aria-label="Posts">
+    <div class="wrap">
+      {lead && (
+        <article class="lead" aria-labelledby={`t-${lead.id}`}>
+          <p class="meta">
+            <time datetime={lead.data.published.toISOString()}>{formatDate(lead.data.published)}</time>, {readingMinutes(lead.body)} min read
+          </p>
+          <h2 id={`t-${lead.id}`}><a href={`/journal/${lead.id}/`}>{lead.data.title}</a></h2>
+          <p class="desc">{lead.data.description}</p>
+          <p class="tags">{lead.data.tags.join(', ')}</p>
+        </article>
+      )}
+      <ul class="list">
+        {rest.map((post) => (
+          <li>
+            <article aria-labelledby={`t-${post.id}`}>
+              <p class="meta">
+                <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time>, {readingMinutes(post.body)} min read
+              </p>
+              <h2 id={`t-${post.id}`}><a href={`/journal/${post.id}/`}>{post.data.title}</a></h2>
+              <p class="desc">{post.data.description}</p>
+              <p class="tags">{post.data.tags.join(', ')}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rss a {
+    color: var(--on-forest-muted);
+    text-decoration-color: var(--signal);
+  }
+  .meta {
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
+  .lead {
+    display: grid;
+    gap: 0.9rem;
+    padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+    border-bottom: 3px solid var(--ink);
+    max-width: 52rem;
+  }
+  .lead h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+  .lead .desc {
+    font-size: var(--step-1);
+    max-width: 38em;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0 clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  .list li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .list article {
+    display: grid;
+    gap: 0.6rem;
+    padding-block: 2rem;
+  }
+  .list h2 {
+    font-size: var(--step-2);
+  }
+  .desc {
+    color: var(--stone);
+  }
+  .tags {
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  article p + p,
+  article h2 + p {
+    margin-top: 0;
+  }
+</style>

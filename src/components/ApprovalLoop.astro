@@ -1,0 +1,160 @@
+---
+// The approval loop every Karlion agent follows, drawn twice: across for wide screens, down for phones.
+const nodes = [
+  { title: 'Trigger', sub: 'An enquiry, a schedule or a question' },
+  { title: 'Agent does the legwork', sub: 'Reads your data, drafts, scores' },
+  { title: 'A person decides', sub: 'Approve, edit or reject' },
+  { title: 'Action', sub: 'Sent or saved, nothing else' },
+  { title: 'Logged', sub: 'Who, what and when, in your CRM' },
+];
+const desc =
+  'Five steps in a loop. 1, a trigger: an enquiry, a schedule or a question. 2, the agent does the legwork: reads your data, drafts and scores. 3, a person decides: approve, edit or reject. A rejected draft goes back to the agent or stops. 4, the approved action is carried out: sent or saved, nothing else. 5, it is logged with who, what and when in your CRM, and the log feeds the next run.';
+const W = 1040;
+const boxW = 176;
+const gap = (W - 40 - boxW * 5) / 4;
+const x = (i: number) => 20 + i * (boxW + gap);
+const wrap = (text: string, max = 24) => {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && (last + ' ' + word).length <= max) lines[lines.length - 1] = last + ' ' + word;
+    else lines.push(word);
+  }
+  return lines;
+};
+---
+<figure class="loop">
+  <svg class="wide" viewBox={`0 0 ${W} 320`} role="img" aria-labelledby="loop-t loop-d" xmlns="http://www.w3.org/2000/svg">
+    <title id="loop-t">The approval loop</title>
+    <desc id="loop-d">{desc}</desc>
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+      </marker>
+    </defs>
+    {nodes.map((n, i) => {
+      const title = wrap(n.title, 16);
+      return (
+        <g>
+          <rect x={x(i)} y="60" width={boxW} height="170" rx="10" class:list={['box', { gate: i === 2 }]} />
+          <text x={x(i) + 16} y="90" class:list={['num', { 'gate-text': i === 2 }]}>{i + 1}</text>
+          <text x={x(i) + 16} y="118" class:list={['t', { 'gate-text': i === 2 }]}>
+            {title.map((line, k) => <tspan x={x(i) + 16} dy={k === 0 ? 0 : 21}>{line}</tspan>)}
+          </text>
+          <text x={x(i) + 16} y="172" class:list={['sub', { 'gate-text': i === 2 }]}>
+            {wrap(n.sub, 20).map((line, k) => <tspan x={x(i) + 16} dy={k === 0 ? 0 : 18}>{line}</tspan>)}
+          </text>
+          {i < 4 && <line x1={x(i) + boxW + 4} y1="145" x2={x(i + 1) - 6} y2="145" class="edge" marker-end="url(#arr)" />}
+        </g>
+      );
+    })}
+    <path d={`M ${x(4) + boxW / 2} 58 C ${x(4) + boxW / 2} 8, ${x(1) + boxW / 2} 8, ${x(1) + boxW / 2} 54`} class="edge edge--back" marker-end="url(#arr)" />
+    <text x={(x(1) + x(4) + boxW) / 2} y="48" text-anchor="middle" class="sub">The log feeds the next run</text>
+    <path d={`M ${x(2) + boxW / 2} 232 C ${x(2) + boxW / 2} 300, ${x(1) + boxW / 2} 300, ${x(1) + boxW / 2} 238`} class="edge edge--reject" marker-end="url(#arr)" />
+    <text x={x(2) + boxW / 2 + 16} y="292" class="sub reject">Rejected: back to the agent, or stop</text>
+  </svg>
+
+  <svg class="tall" viewBox="0 0 340 640" role="img" aria-labelledby="loop-t2 loop-d2" xmlns="http://www.w3.org/2000/svg">
+    <title id="loop-t2">The approval loop</title>
+    <desc id="loop-d2">{desc}</desc>
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+      </marker>
+    </defs>
+    {nodes.map((n, i) => (
+      <g>
+        <rect x="40" y={20 + i * 124} width="260" height="84" rx="10" class:list={['box', { gate: i === 2 }]} />
+        <text x="58" y={52 + i * 124} class:list={['t', { 'gate-text': i === 2 }]}>{i + 1}. {n.title}</text>
+        <text x="58" y={78 + i * 124} class:list={['sub', { 'gate-text': i === 2 }]}>{n.sub}</text>
+        {i < 4 && <line x1="170" y1={106 + i * 124} x2="170" y2={140 + i * 124} class="edge" marker-end="url(#arr2)" />}
+      </g>
+    ))}
+    <path d="M 300 558 C 336 558, 336 186, 304 186" class="edge edge--back" marker-end="url(#arr2)" />
+    <path d="M 40 310 C 6 310, 6 186, 36 186" class="edge edge--reject" marker-end="url(#arr2)" />
+  </svg>
+  <figcaption>
+    Every agent we run, and every agent we build for a client, follows this loop. The approval step is not optional and
+    is not a setting a client can switch off for anything that reaches a customer, moves money or signs.
+  </figcaption>
+</figure>
+
+<style>
+  .loop {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font);
+  }
+  .tall {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .wide {
+    display: none;
+  }
+  @media (min-width: 56em) {
+    .wide {
+      display: block;
+    }
+    .tall {
+      display: none;
+    }
+  }
+  .box {
+    fill: var(--forest);
+    stroke: rgb(184 186 211 / 0.35);
+    stroke-width: 1.5;
+  }
+  .box.gate {
+    fill: var(--signal);
+    stroke: var(--signal);
+  }
+  .num {
+    font-family: var(--mono);
+    font-size: 15px;
+    fill: var(--signal);
+  }
+  .t {
+    font-size: 17px;
+    font-weight: 680;
+    fill: var(--on-forest);
+  }
+  .sub {
+    font-size: 14px;
+    fill: var(--on-forest-muted);
+  }
+  .tall .sub {
+    font-size: 14px;
+  }
+  .gate-text {
+    fill: var(--ink);
+  }
+  .edge {
+    stroke: var(--on-forest-muted);
+    stroke-width: 2;
+    fill: none;
+  }
+  .edge--back {
+    stroke-dasharray: 5 6;
+  }
+  .edge--reject {
+    stroke: var(--signal);
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+  }
+  .reject {
+    fill: var(--signal);
+  }
+  .arrowhead {
+    fill: var(--on-forest-muted);
+  }
+  figcaption {
+    margin-top: 1.5rem;
+    color: var(--on-forest-muted);
+    max-width: 44em;
+  }
+</style>

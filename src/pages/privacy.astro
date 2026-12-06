@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import { company } from '../data/site';
 ---
 <Base title="Privacy" description="How the Karlion website handles your information: no trackers, no cookies, and contact details used only to reply to you.">
-  <div class="wrap page-head">
-    <h1>Privacy</h1>
-    <p class="lede">The short version: this site does not track you, and we use what you send us only to reply.</p>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>Privacy</h1>
+      <p class="lede">The short version: this site does not track you, and we use what you send us only to reply.</p>
+    </div>
   </div>
   <div class="wrap prose body">
     <h2>What this site collects</h2>
@@ -22,8 +24,9 @@ import { company } from '../data/site';
       the work you asked about. We do not sell it or share it for marketing.
     </p>
     <p>
-      Depending on how the form is set up, your message is sent either through your own email app or to a
-      form-handling service that passes it on to us by email.
+      Depending on how the form is set up, your message is either prepared for you to send from your own WhatsApp or
+      email app, or posted to our own workflow system, which records it as an enquiry and notifies us. It is not
+      shared with anyone else.
     </p>
 
     <h2>How long we keep it</h2>
@@ -51,7 +54,7 @@ import { company } from '../data/site';
 
 <style>
   .body {
-    padding-bottom: var(--space-section);
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem) var(--space-section);
   }
   .body h2:first-child {
     margin-top: 0;
