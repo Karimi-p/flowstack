@@ -1,4 +1,8 @@
 ---
+import { Picture } from 'astro:assets';
+import founderPhoto from '../assets/photos/founder-at-desk.jpg';
+import deskWide from '../assets/photos/building-youngstar-wide.jpg';
+import deskBw from '../assets/photos/mobile-check-bw.jpg';
 import Base from '../layouts/Base.astro';
 import { company } from '../data/site';
 
@@ -16,7 +20,7 @@ const ld = [
 <Base
   title="About"
   og="about"
-  description="Karlion is a software company in Nairobi, Kenya, founded by network and systems engineer Peter Karimi Waithaka."
+  description="Karlion is a software company in Nairobi, Kenya, founded and run by Peter Karimi Waithaka, a software and network engineer."
   jsonLd={ld}
 >
   <div class="dark">
@@ -30,24 +34,41 @@ const ld = [
   </div>
 
   <section class="band" aria-labelledby="founder">
-    <div class="wrap"><div class="split">
-      <h2 id="founder">The founder</h2>
+    <div class="wrap founder-grid">
+      <figure class="founder-photo">
+        <Picture src={founderPhoto} alt="Peter Karimi Waithaka at his desk, pen in hand, reading code on his monitor." formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 64em) 26rem, 90vw" loading="lazy" decoding="async" />
+        <figcaption>Peter at work. Photo: Lion Eyes.</figcaption>
+      </figure>
       <div class="prose">
+        <h2 id="founder">The founder</h2>
         <p class="big">
-          {company.founder} started Karlion. By day he is a network and systems engineer on the NOC desk at
-          FRIC Technologies in Nanyuki, watching links, routers and outages.
+          {company.founder} started Karlion and runs it full time. Before that he worked on a network operations
+          desk, watching links, routers and outages and getting them back up.
         </p>
         <p>
-          Alongside that he builds software: business systems, AI agents and automation, and websites for local
-          businesses. He also does the interface design himself, so the person who plans a screen is the same person
-          who builds it and answers the phone when something needs changing.
+          These days he builds for clients and for Karlion’s own products: business systems, AI agents, automation
+          and websites. Right now that includes the website, CRM and lead engine for Youngstar Lifting Services. He
+          designs the screens himself, so the person who plans a screen is the one who builds it and picks up the
+          phone when it needs changing.
         </p>
         <p>
-          Network work shapes how Karlion builds. Connections drop, power cuts out, phones are older than
+          The network years still shape how Karlion builds. Connections drop, power cuts out, phones are older than
           anyone would like. Software here has to keep working through all of that, so ours is built to.
         </p>
       </div>
-    </div></div>
+    </div>
+  </section>
+
+  <section class="desk" aria-label="Photos from the desk">
+    <div class="wrap desk-grid">
+      <figure>
+        <Picture src={deskWide} alt="Peter seen from behind at a desk with a monitor showing the Youngstar site’s code and a phone preview, a laptop with the live site on the left, and a second laptop on the right." formats={['avif', 'webp']} widths={[640, 1000, 1400, 2000]} sizes="(min-width: 64em) 48rem, 92vw" loading="lazy" decoding="async" />
+      </figure>
+      <figure>
+        <Picture src={deskBw} alt="Black and white close-up of the monitor: the Youngstar site’s code on the left and the mobile preview on the right." formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 64em) 24rem, 92vw" loading="lazy" decoding="async" />
+      </figure>
+      <p class="desk-note">Building the Youngstar Lifting Services site: code on the left, the phone view on the right. Photos: Lion Eyes.</p>
+    </div>
   </section>
 
   <section class="band band--shade" aria-labelledby="why">
@@ -102,6 +123,58 @@ const ld = [
 </Base>
 
 <style>
+  .founder-grid {
+    display: grid;
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+  @media (min-width: 60em) {
+    .founder-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .founder-photo {
+    margin: 0;
+    max-width: 28rem;
+  }
+  .founder-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .founder-photo figcaption,
+  .desk-note {
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
+  .founder-grid h2 {
+    margin-top: 0;
+  }
+  .desk {
+    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .desk-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48em) {
+    .desk-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    .desk-note {
+      grid-column: 1 / -1;
+    }
+  }
+  .desk-grid figure {
+    margin: 0;
+  }
+  .desk-grid :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
   .split {
     display: grid;
     gap: 1.25rem 4rem;

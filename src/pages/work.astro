@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import deskClose from '../assets/photos/building-youngstar-close.jpg';
 import Base from '../layouts/Base.astro';
 import { company, work } from '../data/site';
 
@@ -37,6 +39,12 @@ const slug = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
             </figure>
           )}
           {w.client.startsWith('Youngstar') && (
+            <figure class="work-photo">
+              <Picture src={deskClose} alt="Over-the-shoulder view of the Youngstar site being built: the quote form open on a laptop and the code on the monitor." formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 60em) 36rem, 92vw" loading="lazy" decoding="async" />
+              <figcaption>Building the Youngstar site and quote form. Photo: Lion Eyes.</figcaption>
+            </figure>
+          )}
+          {w.client.startsWith('Youngstar') && (
             <p>
               <a class="text-link" href="/agents/">The agents behind the lead engine</a>, and
               {' '}<a class="text-link" href="/journal/our-agents-draft-people-decide/">how the approval loop works</a>.
@@ -60,6 +68,19 @@ const slug = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
 </Base>
 
 <style>
+  .work-photo {
+    margin: 1.75rem 0 1.5rem;
+  }
+  .work-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .work-photo figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
   .quote {
     margin: 2rem 0 1.5rem;
     padding: 1.5rem 0 0 1.5rem;

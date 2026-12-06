@@ -76,7 +76,7 @@ export const faq: { group: string; items: Question[] }[] = [
         id: 'outside-nairobi',
         q: 'Do you work outside Nairobi?',
         a: [
-          'Yes. We’re based in Nairobi and work with businesses anywhere in Kenya. Most of the work happens over WhatsApp and calls, and the founder also works in Nanyuki, so Laikipia and the Mount Kenya region are close to home.',
+          'Yes. We’re based in Nairobi and work with businesses anywhere in Kenya. Most of the work happens over WhatsApp and calls, and we know Nanyuki, Laikipia and the Mount Kenya region well, so work there is close to home.',
         ],
       },
     ],
