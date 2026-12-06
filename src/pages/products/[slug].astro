@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductScreen from '../../components/ProductScreen.astro';
+import Screen from '../../components/Screen.astro';
 import { company, products, type Product } from '../../data/site';
+import { getPosts } from '../../lib/journal';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -13,6 +14,9 @@ interface Props {
 const { product: p } = Astro.props;
 const others = products.filter((o) => o.slug !== p.slug);
 const site = Astro.site ?? new URL('https://karlion.vercel.app');
+const [lead, ...gallery] = p.shots;
+const related = (await getPosts()).filter((post) => post.data.product === p.slug);
+const tone = p.slug === 'micro-noc' ? 'dark' : 'light';
 
 const ld = [
   {
@@ -29,24 +33,30 @@ const ld = [
 const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know more about ${p.name}.`);
 ---
 <Base title={p.name} og={p.slug} description={`${p.name}: ${p.summary}`} jsonLd={ld}>
-  <div class="wrap page-head">
-    <p class="crumb"><a href="/products/">Products</a></p>
-    <span class:list={['status', `status--${p.status}`]}>{p.status === 'live' ? 'Live' : 'In development'}</span>
-    <h1>{p.name}</h1>
-    <p class="lede">{p.summary}</p>
+  <div class="dark head">
+    <div class="wrap page-head">
+      <p class="crumb"><a href="/products/">Products</a></p>
+      <span class:list={['status', `status--${p.status}`]}>{p.status === 'live' ? 'Live' : 'In development'}</span>
+      <h1>{p.name}</h1>
+      <p class="lede">{p.summary}</p>
+    </div>
+    <div class="shot-band">
+      <div class="wrap">
+        <Screen shot={lead} host={p.host} eager tone={tone} sizes="(min-width: 80em) 78rem, 100vw" />
+      </div>
+    </div>
+  </div>
+  <div class="wrap caption-row">
+    <p>{lead.caption}</p>
   </div>
 
-  <div class="wrap">
-    <ProductScreen src={p.screen} alt={p.screenAlt} url={p.demo} eager />
-  </div>
-
-  <section class="section" aria-labelledby="about">
+  <section class="band" aria-labelledby="about">
     <div class="wrap detail">
       <div class="intro">
         <h2 id="about">What it does</h2>
-        <p>{p.intro}</p>
+        <p class="big">{p.intro}</p>
         <p class="muted">Made for {p.audience.charAt(0).toLowerCase() + p.audience.slice(1)}.</p>
-        {p.statusNote && <p class="note">{p.statusNote}.</p>}
+        {p.statusNote && <p class="note">{p.statusNote}</p>}
       </div>
       <dl class="features">
         {p.features.map((f) => (
@@ -59,26 +69,61 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
     </div>
   </section>
 
-  <section class="section tinted" aria-labelledby="next">
+  {gallery.length > 0 && (
+    <section class="band band--shade" aria-labelledby="screens">
+      <div class="wrap">
+        <h2 id="screens" class="sub-title">More screens</h2>
+        <div class="gallery">
+          {gallery.map((shot) => (
+            <Screen shot={shot} host={p.host} tone={tone} caption sizes="(min-width: 60em) 38rem, 100vw" />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band dark eng" aria-labelledby="eng">
+    <div class="wrap eng-grid">
+      <h2 id="eng">How it is built</h2>
+      <div>
+        <ul class="ticks">
+          {p.engineering.map((e) => <li>{e}</li>)}
+        </ul>
+        {related.length > 0 && (
+          <p class="related">
+            Read more in the journal:{' '}
+            {related.map((post, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/journal/${post.id}/`}>{post.data.title}</a>
+              </>
+            ))}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="next">
     <div class="wrap next">
       <div>
         <h2 id="next">{p.demo ? `Try ${p.name}` : `Follow ${p.name}`}</h2>
         <p class="muted">
           {p.demo
-            ? 'Open the live demo to see how it works. If it fits your business, message us and we will set it up with you.'
+            ? 'Open it to see how it works. If it fits your business, message us and we will set it up with you.'
             : `${p.name} is still being built. Message us if you would like to try an early version or tell us what it should do for you.`}
         </p>
       </div>
       <div class="btn-row">
-        {p.demo && <a class="btn" href={p.demo} rel="noopener">Open the demo</a>}
+        {p.demo && <a class="btn" href={p.slug === 'dukaflow' ? `${p.demo}/demo` : p.demo} rel="noopener">{p.slug === 'dukaflow' ? 'Try the demo shop' : `Open ${p.name}`}</a>}
         <a class:list={['btn', { 'btn--plain': !!p.demo }]} href={`${company.whatsapp}?text=${whatsappText}`} rel="noopener">Ask about {p.name} on WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="more">
+  <section class="band band--shade" aria-labelledby="more">
     <div class="wrap">
-      <h2 id="more" class="more-title">Other products</h2>
+      <h2 id="more" class="sub-title">Other products</h2>
       <ul class="others">
         {others.map((o) => (
           <li>
@@ -92,13 +137,19 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
 </Base>
 
 <style>
-  .page-head {
+  .head .page-head {
     gap: 1rem;
-  }
-  .crumb {
-    font-size: var(--step--1);
+    padding-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
   }
   .crumb a {
+    color: var(--on-forest-muted);
+  }
+  .shot-band {
+    background: linear-gradient(to bottom, var(--forest-deep) 0 55%, var(--paper) 55% 100%);
+  }
+  .caption-row p {
+    margin-top: 0.9rem;
+    font-size: var(--step--1);
     color: var(--stone);
   }
   .detail {
@@ -107,7 +158,7 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
   }
   @media (min-width: 60em) {
     .detail {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }
   .intro {
@@ -119,20 +170,13 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
     max-width: 34em;
     margin: 0;
   }
-  .intro p:first-of-type {
+  .big {
     font-size: var(--step-1);
     line-height: 1.5;
   }
-  .note {
-    font-size: var(--step--1);
-    padding: 0.45rem 0.75rem;
-    border-left: 3px solid var(--signal);
-    background: var(--paper-2);
-    justify-self: start;
-  }
   .features {
     margin: 0;
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
   }
   .features div {
     padding-block: 1.25rem;
@@ -147,6 +191,40 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
     margin: 0.4rem 0 0;
     color: var(--stone);
   }
+  .sub-title {
+    font-size: var(--step-2);
+    margin-bottom: 2rem;
+  }
+  .gallery {
+    display: grid;
+    gap: 3rem 2.5rem;
+  }
+  @media (min-width: 60em) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .eng-grid {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  @media (min-width: 60em) {
+    .eng-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+  .eng .ticks {
+    font-size: var(--step-1);
+    gap: 0.9rem;
+  }
+  .related {
+    margin-top: 2rem;
+    color: var(--on-forest-muted);
+  }
+  .related a {
+    color: var(--on-forest);
+    text-decoration-color: var(--signal);
+  }
   .next {
     display: grid;
     gap: 1.5rem 4rem;
@@ -154,7 +232,7 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
   }
   @media (min-width: 60em) {
     .next {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     }
     .next .btn-row {
       justify-content: flex-end;
@@ -164,15 +242,11 @@ const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know mor
     margin-top: 1rem;
     max-width: 34em;
   }
-  .more-title {
-    font-size: var(--step-2);
-    margin-bottom: 1.25rem;
-  }
   .others {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
   }
   .others li {
     display: grid;

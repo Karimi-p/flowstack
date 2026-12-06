@@ -19,15 +19,17 @@ const ld = [
   description="Karlion is a software company in Nairobi, Kenya, founded by network and systems engineer Peter Karimi Waithaka."
   jsonLd={ld}
 >
-  <div class="wrap page-head">
-    <h1>A Nairobi software company that builds for all of Kenya</h1>
-    <p class="lede">
-      Karlion builds software, websites and network tools for Kenyan businesses. We are based in Nairobi,
-      and we build for the way businesses across the country actually run.
-    </p>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>A Nairobi engineering company that builds for all of Kenya</h1>
+      <p class="lede">
+        Karlion builds software, AI agents and network tools for Kenyan businesses. We are based in Nairobi, and we
+        build for the way businesses across the country actually run.
+      </p>
+    </div>
   </div>
 
-  <section class="section first" aria-labelledby="founder">
+  <section class="band" aria-labelledby="founder">
     <div class="wrap"><div class="split">
       <h2 id="founder">The founder</h2>
       <div class="prose">
@@ -36,9 +38,9 @@ const ld = [
           FRIC Technologies in Nanyuki, watching links, routers and outages.
         </p>
         <p>
-          Alongside that he builds software: business systems, automation and AI workflows, and websites for
-          local businesses. He also does the interface design himself, so the person who plans a screen is the
-          same person who builds it and answers the phone when something needs changing.
+          Alongside that he builds software: business systems, AI agents and automation, and websites for local
+          businesses. He also does the interface design himself, so the person who plans a screen is the same person
+          who builds it and answers the phone when something needs changing.
         </p>
         <p>
           Network work shapes how Karlion builds. Connections drop, power cuts out, phones are older than
@@ -48,7 +50,7 @@ const ld = [
     </div></div>
   </section>
 
-  <section class="section tinted" aria-labelledby="why">
+  <section class="band band--shade" aria-labelledby="why">
     <div class="wrap"><div class="split">
       <h2 id="why">Why Nairobi</h2>
       <div class="prose">
@@ -58,8 +60,9 @@ const ld = [
         </p>
         <p>
           Our products are for businesses in the city and well beyond it: the shop that needs a till that works
-          offline, the landlord collecting rent by M-Pesa, the contractor in Laikipia looking for an excavator
-          for three days. Being in Nairobi puts us within reach of all of them.
+          offline, the landlord tracking rent paid by M-Pesa, the ISP watching two hundred subscribers, the
+          contractor in Laikipia looking for a backhoe for three days. Being in Nairobi puts us within reach of all
+          of them.
         </p>
         <p>
           We work with clients anywhere in Kenya. Most of the work happens over WhatsApp and calls, and we can
@@ -69,7 +72,7 @@ const ld = [
     </div></div>
   </section>
 
-  <section class="section" aria-labelledby="principles">
+  <section class="band" aria-labelledby="principles">
     <div class="wrap"><div class="split">
       <h2 id="principles">How we work</h2>
       <dl class="principles">
@@ -82,6 +85,14 @@ const ld = [
           <dd>Slow connections, shared phones, power cuts and M-Pesa first. We design for them from the start.</dd>
         </div>
         <div>
+          <dt>People approve, agents assist</dt>
+          <dd>Our AI agents draft and do the legwork. A person approves anything that reaches a customer, and every action is logged.</dd>
+        </div>
+        <div>
+          <dt>Tested, not hoped</dt>
+          <dd>DukaFlow, Micro-NOC, Nanyuki Machinery and Nanyuki Fundi each carry an automated test suite, from 44 tests to 370, and we publish the counts.</dd>
+        </div>
+        <div>
           <dt>Small and direct</dt>
           <dd>You deal with the person building your system, not a chain of account managers.</dd>
         </div>
@@ -91,16 +102,13 @@ const ld = [
 </Base>
 
 <style>
-  .first {
-    padding-top: 0;
-  }
   .split {
     display: grid;
     gap: 1.25rem 4rem;
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
     padding-top: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
   }
-  .tinted .split {
+  .band--shade .split {
     border-top: 0;
     padding-top: 0;
   }

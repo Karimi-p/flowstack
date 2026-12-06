@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+
+const sections = [
+  {
+    id: 'access',
+    title: 'Who can see what',
+    points: [
+      'Our products keep data in PostgreSQL on Supabase with row level security. In DukaFlow every business record carries a shop id, and the database itself refuses to return another shop’s rows, whatever the app asks for.',
+      'In Nanyuki Machinery, bookings, payments and notes are visible only to the two parties and admins. Users cannot change their own role, approve their own listings or review a hire that is not theirs and completed. Public pages see busy dates, never who booked.',
+      'Writes that carry money or trust, such as a booking’s agreed price, a payment or a verification decision, are not allowed from the browser at all. Our server makes them after checking permissions, and database triggers enforce the rules whoever the caller is.',
+    ],
+  },
+  {
+    id: 'least-privilege',
+    title: 'Least privilege',
+    points: [
+      'Micro-NOC connects to routers with a read-only RouterOS account limited to the monitoring server’s address, over API-SSL. It never needs write access, so it never asks for it.',
+      'Database admin keys live only on the server. Browsers get a public key that row level security constrains.',
+      'Staff accounts get the role they need: in DukaFlow a cashier cannot open owner pages; in Micro-NOC a viewer can look but not change anything.',
+    ],
+  },
+  {
+    id: 'secrets',
+    title: 'Secrets and passwords',
+    points: [
+      'API keys and credentials live in server environment variables, never in code, the browser or the repository.',
+      'Where we must store a secret in the database, it is encrypted: Micro-NOC’s router passwords and DukaFlow’s eTIMS device keys are encrypted at rest, and never returned by the API or written to logs.',
+      'User passwords are hashed (Argon2id in Micro-NOC). DukaFlow cashier PINs are combined with a server-side secret and protected by lockouts that double after repeated wrong tries.',
+    ],
+  },
+  {
+    id: 'payments',
+    title: 'Payments',
+    points: [
+      'M-Pesa callbacks are checked before they change anything: in Nanyuki Machinery the callback URL carries a secret token, and callbacks are idempotent, so a repeated or forged notification cannot mark a deposit paid twice.',
+      'Live M-Pesa is only switched on with a go-live approved Daraja app. Until then payments run in a mock or sandbox mode that says so on screen.',
+      'Money is stored in whole cents and totals are computed in the database, not trusted from the browser.',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI agents',
+    points: [
+      'A person approves anything an agent sends to a customer. No agent moves money or signs anything.',
+      'Model keys stay on the server. Anything an agent proposes to change is rebuilt from a fixed list of allowed fields and validated by ordinary code before it can reach the database.',
+      'Client data stays in the client’s database. We do not train models on it. Every agent action is logged.',
+    ],
+  },
+  {
+    id: 'backups',
+    title: 'Backups',
+    points: [
+      'For every system we hand over, we recommend, and help set up, a database backup stored away from the server, and a restore that has actually been practised. A backup nobody has restored is a hope, not a backup.',
+      'On Supabase, point-in-time recovery depends on the plan. We tell you what your plan includes before go-live.',
+    ],
+  },
+  {
+    id: 'sites',
+    title: 'Our websites',
+    points: [
+      'This site sets no cookies and loads nothing from third parties: no analytics, no trackers, no external fonts. Its Content Security Policy blocks inline scripts and any request to another domain.',
+      'It is served over HTTPS with HSTS, and refuses to be framed by other sites.',
+    ],
+  },
+];
+---
+<Base
+  title="Security and trust"
+  og="security"
+  description="How Karlion handles data: row level security, least privilege, encrypted secrets, verified M-Pesa callbacks, AI agents under human approval, and no trackers."
+>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>Security and trust</h1>
+      <p class="lede">
+        How we handle your data, described from how our products are actually built. We are a small company and do not
+        hold formal security certifications; what we can show you is the design and the code.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap band">
+    <div class="sections">
+      {sections.map((s) => (
+        <section class="sec" aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.title}</h2>
+          <ul class="ticks">
+            {s.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <section class="report" aria-labelledby="report">
+      <h2 id="report">Found a problem?</h2>
+      <p>
+        If you think you have found a security issue in anything we built, email
+        {' '}<a href={`mailto:${company.email}?subject=${encodeURIComponent('Security report')}`}>{company.email}</a> with
+        the details. Please do not test against live customer data. We will reply, fix what is real, and tell you
+        what we did.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: 0;
+    border-top: 3px solid var(--ink);
+  }
+  .sec {
+    display: grid;
+    gap: 1rem 4rem;
+    padding-block: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 60em) {
+    .sec {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+  .sec h2 {
+    font-size: var(--step-2);
+  }
+  .sec .ticks {
+    gap: 0.9rem;
+    max-width: 44em;
+  }
+  .report {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+    background: var(--forest-deep);
+    color: var(--on-forest);
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: 1rem;
+  }
+  .report p {
+    color: var(--on-forest-muted);
+    max-width: 44em;
+  }
+  .report a {
+    color: var(--on-forest);
+    text-decoration-color: var(--signal);
+  }
+  .report :focus-visible {
+    outline-color: var(--signal);
+  }
+</style>

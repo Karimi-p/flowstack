@@ -1,58 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import { company, work } from '../data/site';
+
+const slug = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
 ---
 <Base
   title="Client work"
   og="work"
-  description="Websites, CRM and lead systems Karlion has built for clients, including Youngstar Lifting Services and event planner Esther Jael Sau."
+  description="Websites, a CRM with a finance module and an AI lead engine for Youngstar Lifting Services, and a portfolio site for event planner Esther Jael Sau."
 >
-  <div class="wrap page-head">
-    <h1>Client work</h1>
-    <p class="lede">A short list, and all of it real. We would rather show two projects we stand behind than ten we cannot.</p>
+  <div class="dark">
+    <div class="wrap page-head">
+      <h1>Client work</h1>
+      <p class="lede">A short list, and all of it real. We would rather show two projects we stand behind than ten we cannot.</p>
+    </div>
   </div>
 
-  <div class="wrap projects">
+  <div class="wrap band projects">
     {work.map((w) => (
-      <article class="project" aria-labelledby={w.client.replace(/\W+/g, '-').toLowerCase()}>
+      <article class="project" aria-labelledby={slug(w.client)}>
         <header>
-          <h2 id={w.client.replace(/\W+/g, '-').toLowerCase()}>{w.client}</h2>
+          <h2 id={slug(w.client)}>{w.client}</h2>
           <p class="muted">{w.sector}</p>
+          {w.url && <p class="visit"><a class="text-link" href={w.url} rel="noopener">{w.urlLabel}</a></p>}
         </header>
         <div class="body">
-          <p>{w.summary}</p>
+          <p class="big">{w.summary}</p>
           <h3>What we delivered</h3>
           <ul class="ticks">
             {w.delivered.map((d) => <li>{d}</li>)}
           </ul>
-          {w.url && <p class="visit"><a href={w.url} rel="noopener">Visit {w.urlLabel}</a></p>}
+          {w.client.startsWith('Youngstar') && (
+            <p>
+              <a class="text-link" href="/agents/">The agents behind the lead engine</a>, and
+              {' '}<a class="text-link" href="/journal/our-agents-draft-people-decide/">how the approval loop works</a>.
+            </p>
+          )}
         </div>
       </article>
     ))}
   </div>
 
-  <section class="section" aria-labelledby="yours">
-    <div class="wrap"><div class="yours">
+  <section class="band dark dark--sapphire" aria-labelledby="yours">
+    <div class="wrap yours">
       <h2 id="yours">Your business could be next on this page.</h2>
-      <p class="muted measure">Tell us what you do and what you need. We will tell you honestly whether we are the right fit.</p>
+      <p class="lede measure">Tell us what you do and what you need. We will tell you honestly whether we are the right fit.</p>
       <div class="btn-row">
-        <a class="btn" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
-        <a class="btn btn--plain" href="/contact/">Use the contact form</a>
+        <a class="btn btn--signal" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn--ghost" href="/contact/">Use the contact form</a>
       </div>
-    </div></div>
+    </div>
   </section>
 </Base>
 
 <style>
-  .projects {
-    display: grid;
-    gap: 0;
-  }
   .project {
     display: grid;
     gap: 1.25rem 4rem;
     padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-    border-top: 2px solid var(--ink);
+    border-top: 3px solid var(--ink);
+  }
+  .project + .project {
+    margin-top: 1rem;
   }
   @media (min-width: 60em) {
     .project {
@@ -62,34 +71,34 @@ import { company, work } from '../data/site';
   .project h2 {
     font-size: var(--step-3);
   }
-  .project header p {
-    margin-top: 0.5rem;
+  .project header {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .project header p + p {
+    margin-top: 0;
   }
   .body {
     display: grid;
     gap: 1rem;
-    max-width: 36em;
+    max-width: 38em;
     align-content: start;
-  }
-  .body > p:first-child {
-    font-size: var(--step-1);
-    line-height: 1.5;
   }
   .body p + p {
     margin-top: 0;
+  }
+  .big {
+    font-size: var(--step-1);
+    line-height: 1.5;
   }
   .body h3 {
     font-size: var(--step-0);
     margin-top: 0.5rem;
   }
-  .visit {
-    font-weight: 600;
-  }
   .yours {
     display: grid;
     gap: 1.25rem;
-    border-top: 2px solid var(--ink);
-    padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   }
   .yours h2 {
     max-width: 18ch;

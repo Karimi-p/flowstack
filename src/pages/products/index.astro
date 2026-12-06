@@ -1,53 +1,91 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductScreen from '../../components/ProductScreen.astro';
+import Screen from '../../components/Screen.astro';
 import { products } from '../../data/site';
+
+const live = products.filter((p) => p.status === 'live');
+const building = products.filter((p) => p.status === 'development');
 ---
 <Base
   title="Products"
   og="products"
-  description="DukaFlow, RentFlow, AscendX, Micro-NOC and Nanyuki Machinery: software Karlion builds and runs for Kenyan businesses."
+  description="DukaFlow, RentFlow, AscendX, Micro-NOC, Nanyuki Machinery and Nanyuki Fundi: software Karlion builds and runs for Kenyan businesses."
 >
-  <div class="wrap page-head">
-    <h1>Products we build and run</h1>
-    <p class="lede">
-      Each one started with a specific Kenyan business problem. Three are live with demos you can try today.
-      Two are still being built, and we say so.
-    </p>
+  <div class="dark head-band">
+    <div class="wrap page-head">
+      <h1>Products we build and run</h1>
+      <p class="lede">
+        Each one started with a specific Kenyan business problem. Three are live. Three are in development, and we say
+        so. Screenshots are the real products in their demo or simulator modes; the two drawings are marked as drawings.
+      </p>
+    </div>
   </div>
 
-  <div class="wrap list">
-    {products.map((p, i) => (
-      <article class:list={['row', { flip: i % 2 === 1 }]} id={p.slug} aria-labelledby={`${p.slug}-name`}>
-        <ProductScreen src={p.screen} alt={p.screenAlt} url={p.demo} eager={i === 0} />
-        <div class="copy">
-          <span class:list={['status', `status--${p.status}`]}>{p.status === 'live' ? 'Live' : 'In development'}</span>
-          <h2 id={`${p.slug}-name`}>{p.name}</h2>
-          <p class="sum">{p.summary}</p>
-          <p class="muted">For {p.audience.charAt(0).toLowerCase() + p.audience.slice(1)}.</p>
-          {p.statusNote && <p class="note">{p.statusNote}.</p>}
-          <div class="btn-row">
-            <a class="btn" href={`/products/${p.slug}/`}>About {p.name}</a>
-            {p.demo && <a class="btn btn--plain" href={p.demo} rel="noopener">Open the demo</a>}
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
+  <section class="band" aria-labelledby="live-title">
+    <div class="wrap">
+      <h2 id="live-title" class="group-title">Live</h2>
+      <div class="list">
+        {live.map((p, i) => (
+          <article class:list={['row', { flip: i % 2 === 1 }]} aria-labelledby={`${p.slug}-name`}>
+            <Screen shot={p.shots[0]} host={p.host} eager={i === 0} caption />
+            <div class="copy">
+              <span class="status">Live</span>
+              <h3 id={`${p.slug}-name`}>{p.name}</h3>
+              <p class="sum">{p.summary}</p>
+              <p class="muted">For {p.audience.charAt(0).toLowerCase() + p.audience.slice(1)}.</p>
+              {p.statusNote && <p class="note">{p.statusNote}</p>}
+              <div class="btn-row">
+                <a class="btn" href={`/products/${p.slug}/`}>About {p.name}</a>
+                {p.demo && <a class="btn btn--plain" href={p.demo} rel="noopener">Open {p.name}</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--shade" aria-labelledby="dev-title">
+    <div class="wrap">
+      <h2 id="dev-title" class="group-title">In development</h2>
+      <div class="list">
+        {building.map((p, i) => (
+          <article class:list={['row', { flip: i % 2 === 1 }]} aria-labelledby={`${p.slug}-name`}>
+            <Screen shot={p.shots[0]} host={p.host} tone={p.slug === 'micro-noc' ? 'dark' : 'light'} caption />
+            <div class="copy">
+              <span class="status status--development">In development</span>
+              <h3 id={`${p.slug}-name`}>{p.name}</h3>
+              <p class="sum">{p.summary}</p>
+              <p class="muted">For {p.audience.charAt(0).toLowerCase() + p.audience.slice(1)}.</p>
+              <div class="btn-row">
+                <a class="btn" href={`/products/${p.slug}/`}>About {p.name}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .head-band .page-head {
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .group-title {
+    font-size: var(--step-2);
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
   .list {
-    padding-bottom: var(--space-section);
     display: grid;
     gap: clamp(4rem, 3rem + 4vw, 7rem);
   }
   .row {
     display: grid;
-    gap: 1.75rem 4rem;
+    gap: 2rem 4rem;
     align-items: center;
-    border-top: 2px solid var(--ink);
-    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
   @media (min-width: 60em) {
     .row {
@@ -62,22 +100,19 @@ import { products } from '../../data/site';
   }
   .copy {
     display: grid;
-    gap: 0.8rem;
+    gap: 0.9rem;
     justify-items: start;
+  }
+  .copy h3 {
+    font-size: var(--step-3);
+    letter-spacing: -0.03em;
   }
   .copy p + p {
     margin-top: 0;
   }
   .sum {
     font-size: var(--step-1);
-    font-weight: 560;
-    line-height: 1.4;
-  }
-  .note {
-    font-size: var(--step--1);
-    padding: 0.45rem 0.75rem;
-    border-left: 3px solid var(--signal);
-    background: var(--paper-2);
+    line-height: 1.45;
   }
   .btn-row {
     margin-top: 0.5rem;
