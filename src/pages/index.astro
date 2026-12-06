@@ -21,8 +21,8 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
       <div class="hero-copy">
         <h1 id="hero-title">Software, AI agents and networks for Kenyan businesses.</h1>
         <p class="lede">
-          Karlion is an engineering company in Nairobi. We build and run our own products for shops, landlords,
-          ISPs and contractors, and AI agents that do the legwork while a person approves what goes out.
+          We're an engineering company in Nairobi. We build and run software for shops, landlords, ISPs and
+          contractors, and AI agents that prepare the work so your team only has to say yes or no.
         </p>
         <div class="btn-row">
           <a class="btn btn--signal" href={company.whatsapp} rel="noopener">Talk to us on WhatsApp</a>
@@ -35,6 +35,9 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
       </div>
     </div>
 
+  </section>
+
+  <section class="stage-section" aria-label="Product screens">
     <div class="stage-band">
       <div class="wrap">
         <div class="stage">
@@ -42,8 +45,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
           <Screen class="stage-front" shot={duka.shots[0]} host={duka.host} eager sizes="(min-width: 64em) 40rem, 75vw" />
         </div>
         <p class="stage-note">
-          Real screens from Micro-NOC in simulator mode and the DukaFlow demo shop. The data in them is labelled sample
-          data.
+          Micro-NOC in simulator mode and the DukaFlow demo shop. Everything on screen is sample data.
         </p>
       </div>
     </div>
@@ -64,7 +66,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
         <article class="pillar">
           <h3><a href="/agents/">AI agents</a></h3>
           <p>
-            Agents that find leads, draft replies, chase follow-ups and write the morning brief. They do the legwork;
+            Agents that find leads, draft replies, chase follow-ups and write the morning brief. They prepare the work;
             a person approves anything that reaches a customer.
           </p>
           <p class="pillar-fact"><span class="mono">{agents.length}</span> agents built into our products and client work</p>
@@ -86,8 +88,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
       <div class="section-head section-head--split">
         <h2 id="products-title">Products we build and run</h2>
         <p class="lede">
-          Every screenshot here is the real product, running in its demo or simulator mode. Where we only have a
-          drawing, we say so.
+          These are the actual products, captured in demo or simulator mode. The two we haven’t captured yet are drawings, and they’re labelled as drawings.
         </p>
       </div>
 
@@ -174,9 +175,9 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
   <section class="band dark agents-band" aria-labelledby="agents-title">
     <div class="wrap agents-grid">
       <div class="agents-copy">
-        <h2 id="agents-title">AI agents that do the legwork. People decide.</h2>
+        <h2 id="agents-title">Agents do the groundwork. People make the call.</h2>
         <p class="lede">
-          We have built seven agents into our own products and client work, from a prospect finder for a crane-hire company
+          We’ve built seven agents into our own products and client work, from a prospect finder for a crane-hire company
           to a shop assistant inside DukaFlow. Every one follows the same rules.
         </p>
         <a class="btn btn--signal" href="/agents/">Meet the agents</a>
@@ -196,7 +197,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
         </li>
         <li>
           <h3>Your data stays yours</h3>
-          <p>It stays in your database. We do not train models on it.</p>
+          <p>It stays in your database. We don’t train models on it.</p>
         </li>
       </ol>
     </div>
@@ -208,7 +209,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
         <h2 id="proof-title">Engineering you can check</h2>
         <p class="lede">
           Test counts from each product’s own suite, run on 7 December 2026. We publish numbers we can show, and none
-          we cannot.
+          we can’t.
         </p>
       </div>
       <dl class="proof">
@@ -226,7 +227,7 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
     <div class="wrap">
       <div class="section-head section-head--split">
         <h2 id="work-title">Client work</h2>
-        <p class="lede">A short list, and all of it real.</p>
+        <p class="lede">Who we’ve built for so far.</p>
       </div>
       <ul class="work-list">
         {work.map((w) => (
@@ -323,29 +324,34 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
     font-size: var(--step--1);
     color: var(--stone);
   }
-  /* Hero */
+  /* Hero: exactly one screen tall on every device. The header is 4.5rem. */
   .hero {
-    padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);
+    --hero-h: calc(100vh - 4.5rem - 1px);
+    display: grid;
+    align-content: center;
+    padding-block: clamp(1.5rem, 6vh, 4.5rem);
+  }
+  @supports (height: 100svh) {
+    .hero {
+      --hero-h: calc(100svh - 4.5rem - 1px);
+    }
   }
   .hero-grid {
     display: grid;
     gap: 3rem;
     align-items: center;
   }
-  @media (min-width: 64em) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 4rem;
-    }
-  }
   .hero-copy {
     display: grid;
-    gap: 1.6rem;
+    gap: clamp(1rem, 3vh, 1.6rem);
     justify-items: start;
   }
   .hero h1 {
-    font-size: clamp(2.5rem, 1.1rem + 4.6vw, 4.75rem);
+    font-size: clamp(2rem, min(1.1rem + 4.6vw, 8.4vh), 5.5rem);
     max-width: 15ch;
+  }
+  .hero .lede {
+    max-width: 34em;
   }
   .hero-link {
     font-size: var(--step-0);
@@ -355,14 +361,81 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
     max-width: 30rem;
     justify-self: center;
   }
+
+  /* Phones and tablets: the first screen is the copy alone; the agent panel starts on the next screen. */
+  @media (max-width: 63.99em) {
+    .hero {
+      padding-block: 0 clamp(3rem, 8vh, 5rem);
+    }
+    .hero-copy {
+      min-height: var(--hero-h);
+      align-content: center;
+      padding-block: clamp(1.25rem, 4vh, 3rem);
+    }
+  }
+  @media (max-width: 63.99em) and (max-height: 700px) {
+    .hero .lede {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .hero-link {
+      display: none;
+    }
+  }
+  @media (max-height: 480px) {
+    .hero h1 {
+      font-size: clamp(1.5rem, 8.5vh, 2.5rem);
+      max-width: 24ch;
+    }
+    .hero-copy {
+      gap: 0.75rem;
+    }
+    .hero .lede {
+      font-size: 0.9375rem;
+    }
+  }
+  @media (max-height: 360px) {
+    .hero .lede {
+      display: none;
+    }
+  }
+
+  /* Laptops and desktops: copy and panel side by side, sized to the screen. */
   @media (min-width: 64em) {
+    .hero {
+      min-height: var(--hero-h);
+    }
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+    }
     .hero-run {
       justify-self: end;
     }
   }
+  @media (min-width: 64em) and (max-height: 860px) {
+    .hero-run :global(.detail) {
+      display: none;
+    }
+    .hero-run :global(.step) {
+      padding-bottom: 0.7rem;
+    }
+  }
+  @media (min-width: 64em) and (max-height: 700px) {
+    .hero-link {
+      display: none;
+    }
+    .hero-run :global(.run-head),
+    .hero-run :global(.run-foot) {
+      padding-block: 0.6rem;
+    }
+  }
 
+  .stage-section {
+    background: var(--forest-deep);
+  }
   .stage-band {
-    margin-top: clamp(3.5rem, 2rem + 5vw, 6rem);
+    padding-top: clamp(1rem, 2vw, 2rem);
     background: linear-gradient(to bottom, var(--forest-deep) 0 58%, var(--paper) 58% 100%);
   }
   .stage {

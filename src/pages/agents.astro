@@ -24,11 +24,11 @@ const groups = [
           write the daily brief.
         </p>
         <p class="lede">
-          They do the legwork. A person approves anything that goes out. Everything is logged. Client data stays in the
+          They do the searching, reading and drafting. A person approves anything that goes out. Everything is logged. Client data stays in the
           client’s own database.
         </p>
       </div>
-      <AgentRun />
+      <div class="intro-run"><AgentRun /></div>
     </div>
   </section>
 
@@ -116,7 +116,7 @@ const groups = [
   <section class="band" aria-labelledby="wont-h">
     <div class="wrap wont-grid">
       <div>
-        <h2 id="wont-h">What we will not do</h2>
+        <h2 id="wont-h">What we won’t do</h2>
         <p class="lede">These are not settings. They are how we build.</p>
       </div>
       <ul class="wont">
@@ -134,13 +134,13 @@ const groups = [
         </li>
         <li>
           <h3>No training on your data</h3>
-          <p>Your records are used to do the task in front of the agent, then stay in your database. We do not use them to train models.</p>
+          <p>Your records are used to do the task in front of the agent, then stay in your database. We don’t use them to train models.</p>
         </li>
         <li>
           <h3>No instructions taken from the content it reads</h3>
           <p>
             Emails and web pages an agent reads are treated as data, not orders. Nothing an agent produces takes effect
-            without a person’s approval or a check in ordinary code against what it is allowed to do.
+            without a person’s approval or a check in ordinary code against what it’s allowed to do.
           </p>
         </li>
       </ul>
@@ -149,8 +149,65 @@ const groups = [
 </Base>
 
 <style>
+  /* First screen: exactly one screen tall, nothing cut. The header is 4.5rem plus a 1px rule. */
   .intro-band {
-    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem);
+    --hero-h: calc(100vh - 4.5rem - 1px);
+    display: grid;
+    align-content: center;
+    padding-block: clamp(1.5rem, 6vh, 4.5rem);
+  }
+  @supports (height: 100svh) {
+    .intro-band {
+      --hero-h: calc(100svh - 4.5rem - 1px);
+    }
+  }
+  .intro-run {
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+  @media (max-width: 63.99em) {
+    .intro-band {
+      padding-block: 0 clamp(3rem, 8vh, 5rem);
+    }
+    .intro-copy {
+      min-height: var(--hero-h);
+      align-content: center;
+      padding-block: clamp(1.25rem, 4vh, 3rem);
+    }
+  }
+  @media (max-width: 63.99em) and (max-height: 700px) {
+    .intro-copy .lede {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+  @media (max-height: 600px) {
+    .intro-copy .lede + .lede {
+      display: none;
+    }
+  }
+  @media (min-width: 64em) {
+    .intro-band {
+      min-height: var(--hero-h);
+    }
+    .intro-run {
+      justify-self: end;
+    }
+  }
+  @media (min-width: 64em) and (max-height: 860px) {
+    .intro-run :global(.detail) {
+      display: none;
+    }
+    .intro-run :global(.step) {
+      padding-bottom: 0.7rem;
+    }
+  }
+  @media (min-width: 64em) and (max-height: 700px) {
+    .intro-run :global(.run-head),
+    .intro-run :global(.run-foot) {
+      padding-block: 0.6rem;
+    }
   }
   .intro-grid {
     display: grid;

@@ -15,8 +15,8 @@ export const faq: { group: string; items: Question[] }[] = [
         q: 'How much does a project cost?',
         home: true,
         a: [
-          'Every quote is written for the project. We do not have a price list for custom work, because a shop system for one branch and a CRM with agents for a sales team are very different jobs.',
-          'After a first conversation we send a written proposal: what we will build, what it will not do, what it costs, how payment is split and when you will see working pieces. Nothing starts until you agree to it.',
+          'Every quote is written for the project. We don’t have a price list for custom work, because a shop system for one branch and a CRM with agents for a sales team are very different jobs.',
+          'After a first conversation we send a written proposal: what we’ll build, what it will not do, what it costs, how payment is split and when you’ll see working pieces. Nothing starts until you agree to it.',
           'For our own products, such as DukaFlow, ask us for the current plan for your business.',
         ],
       },
@@ -38,7 +38,7 @@ export const faq: { group: string; items: Question[] }[] = [
         q: 'Who owns the code and the data?',
         home: true,
         a: [
-          'Your data is yours, always. For custom work we set up the database in an account you control where that is practical, so you are never locked out of your own records.',
+          'Your data is yours, always. For custom work we set up the database in an account you control where that’s practical, so you are never locked out of your own records.',
           'Ownership of custom code is agreed in writing in the proposal. Our own products, such as DukaFlow and RentFlow, stay ours; you own the records you put in them and can ask for an export.',
         ],
       },
@@ -60,7 +60,7 @@ export const faq: { group: string; items: Question[] }[] = [
         q: 'Do you work with M-Pesa?',
         home: true,
         a: [
-          'Yes. We record M-Pesa payments against invoices, units and bookings, and we have built STK Push deposits against the Safaricom Daraja sandbox.',
+          'Yes. We record M-Pesa payments against invoices, units and bookings, and we’ve built STK Push deposits against the Safaricom Daraja sandbox.',
           'Taking live M-Pesa payments needs a go-live approved Daraja app and your own paybill or till. Until that exists, we keep payments in a clearly labelled mock or sandbox mode rather than pretending.',
         ],
       },
@@ -68,15 +68,15 @@ export const faq: { group: string; items: Question[] }[] = [
         id: 'etims',
         q: 'Can you integrate KRA eTIMS?',
         a: [
-          'We have written an eTIMS OSCU integration for DukaFlow from KRA’s published specification, with an outbox, idempotency and reconciliation. It is switched off and has not yet been run against KRA, and DukaFlow is not KRA-certified.',
-          'If your business needs eTIMS, we will tell you honestly where that work stands and what KRA’s own onboarding requires, including whether eTIMS Lite would serve you better.',
+          'We’ve written an eTIMS OSCU integration for DukaFlow from KRA’s published specification, with an outbox, idempotency and reconciliation. It is switched off and has not yet been run against KRA, and DukaFlow isn’t KRA-certified.',
+          'If your business needs eTIMS, we’ll tell you exactly where that work stands and what KRA’s own onboarding requires, including whether eTIMS Lite would serve you better.',
         ],
       },
       {
         id: 'outside-nairobi',
         q: 'Do you work outside Nairobi?',
         a: [
-          'Yes. We are based in Nairobi and work with businesses anywhere in Kenya. Most of the work happens over WhatsApp and calls, and the founder also works in Nanyuki, so Laikipia and the Mount Kenya region are close to home.',
+          'Yes. We’re based in Nairobi and work with businesses anywhere in Kenya. Most of the work happens over WhatsApp and calls, and the founder also works in Nanyuki, so Laikipia and the Mount Kenya region are close to home.',
         ],
       },
     ],
@@ -89,8 +89,8 @@ export const faq: { group: string; items: Question[] }[] = [
         q: 'How do you keep AI agents safe?',
         home: true,
         a: [
-          'Agents draft and do the legwork. A person approves anything that goes to a customer, and no agent sends money, signs anything or messages customers on its own.',
-          'Every action is logged with who approved it. Your data stays in your database; we do not train models on it. Anything an agent proposes to change is checked by ordinary code against a fixed list of allowed fields before it can touch your records.',
+          'Agents draft and prepare. A person approves anything that goes to a customer, and no agent sends money, signs anything or messages customers on its own.',
+          'Every action is logged with who approved it. Your data stays in your database; we don’t train models on it. Anything an agent proposes to change is checked by ordinary code against a fixed list of allowed fields before it can touch your records.',
           'More detail is on our agents page.',
         ],
       },
@@ -98,7 +98,7 @@ export const faq: { group: string; items: Question[] }[] = [
         id: 'agents-cost',
         q: 'What do agents cost to run?',
         a: [
-          'Agents use a language model, which is billed per use. We measure that during the build, set limits so one busy day cannot run up a large bill, and give you the expected monthly figure before go-live.',
+          'Agents use a language model, which is billed per use. We measure that during the build, set limits so one busy day can’t run up a large bill, and give you the expected monthly figure before go-live.',
         ],
       },
     ],
@@ -117,7 +117,7 @@ export const faq: { group: string; items: Question[] }[] = [
         id: 'nda',
         q: 'Will you sign an NDA?',
         a: [
-          'Yes. We are happy to sign a reasonable non-disclosure agreement before you share business details. We never name a client or show their work without their permission.',
+          'Yes. We’re happy to sign a reasonable non-disclosure agreement before you share business details. We never name a client or show their work without their permission.',
         ],
       },
       {
