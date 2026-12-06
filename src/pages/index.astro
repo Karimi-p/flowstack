@@ -238,6 +238,12 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
             <div>
               <p>{w.summary}</p>
               <p class="work-tags">{w.delivered.join(', ')}</p>
+              {w.quote && (
+                <figure class="work-quote">
+                  <blockquote><p>“{w.quote.text}”</p></blockquote>
+                  <figcaption>{w.quote.name}, {w.quote.role}</figcaption>
+                </figure>
+              )}
             </div>
           </li>
         ))}
@@ -300,6 +306,23 @@ const homeQuestions = faq.flatMap((g) => g.items).filter((q) => q.home);
 </Base>
 
 <style>
+  .work-quote {
+    margin: 1.25rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--signal);
+  }
+  .work-quote blockquote {
+    margin: 0;
+  }
+  .work-quote p {
+    margin: 0;
+    color: var(--ink);
+  }
+  .work-quote figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
   /* Hero */
   .hero {
     padding-top: clamp(3rem, 1.5rem + 5vw, 6.5rem);

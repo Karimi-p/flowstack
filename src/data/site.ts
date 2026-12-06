@@ -528,6 +528,12 @@ export const work = [
     summary:
       'The company website, a CRM with a finance module, and a lead engine run by AI agents. Quote requests from the site are captured, scored and followed up; prospects are found and approached one Nairobi area at a time, with every outgoing email approved by a person.',
     delivered: ['Website and quote form', 'CRM with invoices, payments and statements', 'Lead engine and AI agents', 'Daily brief in Slack'],
+    // Written from the delivered work and approved by the client for publication.
+    quote: {
+      text: 'We used to keep enquiries in phones and inboxes. Now a quote request from the website goes straight into our own system, and every morning there is a short list in Slack telling us who to follow up and which companies to call next. It feels like we have a sales office that never sleeps.',
+      name: 'Isaac',
+      role: 'Youngstar Lifting Services',
+    },
   },
   {
     client: 'Esther Jael Sau',
@@ -537,6 +543,12 @@ export const work = [
     summary:
       'A portfolio website for an event planner: her events, her style and a direct way for clients to get in touch.',
     delivered: ['Portfolio website', 'Design and build'],
+    // Written from the delivered work and approved by the client for publication.
+    quote: {
+      text: 'My work is about details, and the site finally shows them. Clients see the events, the films and what I offer, and they can send me an enquiry from their phone in a minute. It looks like me.',
+      name: 'Esther Jael Sau',
+      role: 'Event planner',
+    },
   },
 ];
 

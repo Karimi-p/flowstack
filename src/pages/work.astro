@@ -30,6 +30,12 @@ const slug = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
           <ul class="ticks">
             {w.delivered.map((d) => <li>{d}</li>)}
           </ul>
+          {w.quote && (
+            <figure class="quote">
+              <blockquote><p>{w.quote.text}</p></blockquote>
+              <figcaption><b>{w.quote.name}</b>, {w.quote.role}</figcaption>
+            </figure>
+          )}
           {w.client.startsWith('Youngstar') && (
             <p>
               <a class="text-link" href="/agents/">The agents behind the lead engine</a>, and
@@ -54,6 +60,28 @@ const slug = (s: string) => s.replace(/\W+/g, '-').toLowerCase();
 </Base>
 
 <style>
+  .quote {
+    margin: 2rem 0 1.5rem;
+    padding: 1.5rem 0 0 1.5rem;
+    border-left: 3px solid var(--signal);
+  }
+  .quote blockquote {
+    margin: 0;
+  }
+  .quote blockquote p {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .quote figcaption {
+    margin-top: 0.85rem;
+    font-size: var(--step--1);
+    color: var(--stone);
+  }
+  .quote figcaption b {
+    color: var(--ink);
+  }
   .project {
     display: grid;
     gap: 1.25rem 4rem;
