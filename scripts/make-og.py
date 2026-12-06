@@ -12,11 +12,11 @@ FONT = (PUBLIC / "fonts" / "schibsted-grotesk-latin-wght-normal.woff2").as_uri()
 WORDMARK = (PUBLIC / "karlion-wordmark.svg").as_uri()
 
 PAGES = {
-    "default": ("Software for the businesses that keep Kenya running.", "Nanyuki, Kenya"),
+    "default": ("Software for the businesses that keep Kenya running.", "Nairobi, Kenya"),
     "products": ("Products we build and run", "DukaFlow, RentFlow, AscendX, Micro-NOC, Nanyuki Machinery"),
     "services": ("Software, websites, networks and automation", "Services"),
     "work": ("Client work", "Youngstar Lifting Services, Esther Jael Sau"),
-    "about": ("A software company at the foot of Mount Kenya", "About Karlion"),
+    "about": ("A Nairobi software company that builds for all of Kenya", "About Karlion"),
     "contact": ("Talk to us", "WhatsApp +254 769 234 247"),
     "dukaflow": ("DukaFlow", "Sales, stock, customers, receipts and invoicing for Kenyan shops."),
     "rentflow": ("RentFlow", "Rental property management with M-Pesa rent collection."),
@@ -28,22 +28,22 @@ PAGES = {
 TEMPLATE = """<!doctype html><html><head><style>
 @font-face {{ font-family: S; src: url('{font}'); font-weight: 400 900; }}
 * {{ margin: 0; box-sizing: border-box; }}
-body {{ width: 1200px; height: 630px; background: #f4f5f0; color: #17211d; font-family: S, sans-serif;
+body {{ width: 1200px; height: 630px; background: #f5f3ee; color: #15173a; font-family: S, sans-serif;
   display: flex; flex-direction: column; justify-content: space-between; padding: 72px 80px 0; }}
 img {{ width: 220px; }}
 h1 {{ font-size: {size}px; font-weight: 740; letter-spacing: -0.04em; line-height: 1.02; max-width: 980px; }}
-p {{ font-size: 30px; color: #535c55; margin-top: 22px; max-width: 980px; }}
-.eq {{ margin: 0 -80px; height: 10px; background: #f3c623; }}
-.foot {{ display: flex; justify-content: space-between; font-size: 22px; color: #535c55; padding: 18px 0 30px; }}
+p {{ font-size: 30px; color: #50556a; margin-top: 22px; max-width: 980px; }}
+.eq {{ margin: 0 -80px; height: 10px; background: #e8b422; }}
+.foot {{ display: flex; justify-content: space-between; font-size: 22px; color: #50556a; padding: 18px 0 30px; }}
 </style></head><body>
 <img src="{wordmark}" alt="">
 <div><h1>{title}</h1><p>{sub}</p></div>
-<div><div class="eq"></div><div class="foot"><span>Karlion, Nanyuki</span><span>0°01′N 37°04′E</span></div></div>
+<div><div class="eq"></div><div class="foot"><span>Karlion, Nairobi</span><span>1°17′S 36°49′E</span></div></div>
 </body></html>"""
 
 ICON = """<!doctype html><html><body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 64 64">
-<rect width="64" height="64" fill="#1F4D3A"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#F4F5F0" stroke-width="7"/>
-<rect x="9" y="29" width="46" height="6" fill="#F3C623"/></svg></body></html>"""
+<rect width="64" height="64" fill="#15173A"/><circle cx="30" cy="35" r="14.5" fill="none" stroke="#F5F3EE" stroke-width="6.5"/>
+<circle cx="47" cy="15" r="5.5" fill="#E8B422"/></svg></body></html>"""
 
 with sync_playwright() as p:
     browser = p.chromium.launch()

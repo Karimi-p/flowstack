@@ -16,7 +16,7 @@ const { title, description, og = 'default', noindex = false, jsonLd = [] } = Ast
 const site = Astro.site ?? new URL('https://karlion.vercel.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(`/og/${og}.png`, site).href;
-const fullTitle = title === company.name ? `${company.name}, software from Nanyuki` : `${title} | ${company.name}`;
+const fullTitle = title === company.name ? `${company.name}, software from Nairobi` : `${title} | ${company.name}`;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -55,7 +55,7 @@ const ld = [organization, ...jsonLd];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f4f5f0" />
+    <meta name="theme-color" content="#f5f3ee" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

@@ -20,17 +20,22 @@
 }
 
 :root {
-  /* Palette: limestone paper, ink, Laikipia forest, equator-sign yellow. */
-  --paper: #f4f5f0;
-  --paper-2: #e9ebe3;
-  --ink: #17211d;
-  --stone: #535c55;
-  --rule: #cfd4c8;
-  --forest: #1f4d3a;
-  --forest-deep: #173a2c;
-  --signal: #f3c623;
-  --on-forest: #eef1e8;
-  --on-forest-muted: #b9c6bb;
+  /* Palette, chosen from the company's numbers.
+     Karlion reduces to 8 (Pythagorean), the number tradition ties to Saturn: deep blue and indigo for
+     the base, and yellow-gold, the colour several systems give 8 for prosperity. The founder's life
+     path is master number 11, linked with silver, pearl and violet: those carry the paper and the
+     quieter lines. Red is left out on purpose; most 8 traditions list it as unfavourable. */
+  --paper: #f5f3ee; /* pearl */
+  --paper-2: #ece8df; /* pearl, shaded */
+  --ink: #15173a; /* Saturn indigo, text */
+  --stone: #50556a; /* slate, secondary text */
+  --rule: #d6d2c8; /* silver rule */
+  --forest: #1c2050; /* sapphire, dark panels */
+  --forest-deep: #12143a; /* night indigo */
+  --signal: #e8b422; /* gold */
+  --violet: #5b4fc4; /* 11's violet, focus and hover only */
+  --on-forest: #efeef6; /* moonlight text on dark */
+  --on-forest-muted: #b8bad3; /* silver text on dark */
 
   --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
@@ -123,7 +128,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--forest);
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
   border-radius: 2px;
 }
