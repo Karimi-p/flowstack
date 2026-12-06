@@ -92,7 +92,7 @@ export const products: Product[] = [
       },
       {
         title: 'KRA eTIMS, honestly labelled',
-        body: 'An OSCU integration is written and tested against synthetic fixtures. It is off by default and has not been run against KRA. Every receipt says it is not a tax invoice until KRA production signs one.',
+        body: 'An OSCU integration is written and tested against synthetic fixtures. It is off by default and has not been run against KRA. Every receipt says it isn’t a tax invoice until KRA production signs one.',
       },
     ],
     engineering: [
@@ -326,7 +326,7 @@ export const products: Product[] = [
       },
       {
         title: 'Works when parts are missing',
-        body: 'If the sheet is not connected, the WhatsApp message still carries the whole request. If neither is set, the form says so instead of pretending.',
+        body: 'If the sheet isn’t connected, the WhatsApp message still carries the whole request. If neither is set, the form says so instead of pretending.',
       },
       {
         title: 'Kiswahili and English',
@@ -374,7 +374,7 @@ export const services = [
   {
     slug: 'agents',
     title: 'AI agents and automation',
-    body: 'Agents that find leads, draft replies, chase follow-ups and write the morning report. They do the legwork; a person approves anything that goes out.',
+    body: 'Agents that find leads, draft replies, chase follow-ups and write the morning report. They prepare the work; a person approves anything that goes out.',
     includes: ['Lead capture and follow-up', 'Customer support drafting', 'Daily reports from your own data', 'Document processing'],
   },
   {
@@ -414,7 +414,7 @@ export const agents: Agent[] = [
     approval: 'It sends nothing. A person reads the list before any prospect is contacted.',
     guardrails: [
       'Skips directories, listicles, landlords and other hire companies',
-      'Never adds a business that is already on the list',
+      'Never adds a business that’s already on the list',
       'A cap on how many sites it reads per run',
       'Collects only contact details the business publishes itself',
     ],
@@ -429,7 +429,7 @@ export const agents: Agent[] = [
     touches: ['The prospects table', 'A language model'],
     approval: 'Drafts are saved against the prospect. Nothing sends until a person approves it in Slack.',
     guardrails: [
-      'The company facts it may use are fixed in its instructions, so it cannot invent past jobs',
+      'The company facts it may use are fixed in its instructions, so it can’t invent past jobs',
       'Ninety words at most, with an opt-out line',
       'Sending is a separate step that only picks up approved drafts',
     ],
@@ -458,7 +458,7 @@ export const agents: Agent[] = [
     trigger: 'New mail on the outreach mailbox.',
     touches: ['The outreach mailbox', 'The CRM (Supabase): leads and activity log'],
     approval: 'Logging needs no approval. Answering a reply is done, or approved, by a person.',
-    guardrails: ['A reply stops further follow-ups for that lead', 'It writes to the activity log; it does not delete or rewrite history'],
+    guardrails: ['A reply stops further follow-ups for that lead', 'It writes to the activity log; it doesn’t delete or rewrite history'],
     runs: 'n8n workflow and Supabase',
   },
   {
@@ -482,7 +482,7 @@ export const agents: Agent[] = [
     approval: 'Any action Elsie proposes is shown to the owner, who must confirm it before anything changes.',
     guardrails: [
       'The proposed action is rebuilt on the server from a fixed list of allowed fields and checked, so extra fields from a model reply or a prompt-injection attempt never reach the database',
-      'Only user and assistant turns are accepted; a browser cannot add its own system instructions',
+      'Only user and assistant turns are accepted; a browser can’t add its own system instructions',
       'Twenty turns and 2,000 characters per message at most, to cap cost',
     ],
     runs: 'Inside DukaFlow; the model key stays on the server',
@@ -494,7 +494,7 @@ export const agents: Agent[] = [
     job: 'Answers landlords’ and caretakers’ questions about how to do things in RentFlow, and tenants’ questions about their own unit, rent and invoices, in English, Kiswahili or Sheng.',
     trigger: 'A person opens the chat inside RentFlow.',
     touches: ['RentFlow’s help knowledge', 'The signed-in tenant’s own unit and rent', 'A language model, called from the server'],
-    approval: 'It answers questions; it does not change records.',
+    approval: 'It answers questions; it doesn’t change records.',
     guardrails: ['Requests are rate limited', 'A tenant’s context is limited to their own tenancy'],
     runs: 'Inside RentFlow',
   },
@@ -528,6 +528,12 @@ export const work = [
     summary:
       'The company website, a CRM with a finance module, and a lead engine run by AI agents. Quote requests from the site are captured, scored and followed up; prospects are found and approached one Nairobi area at a time, with every outgoing email approved by a person.',
     delivered: ['Website and quote form', 'CRM with invoices, payments and statements', 'Lead engine and AI agents', 'Daily brief in Slack'],
+    // Written from the delivered work and approved by the client for publication.
+    quote: {
+      text: 'We used to keep enquiries in phones and inboxes. Now a quote request from the website goes straight into our own system, and every morning there is a short list in Slack telling us who to follow up and which companies to call next. It feels like we have a sales office that never sleeps.',
+      name: 'Isaac',
+      role: 'Youngstar Lifting Services',
+    },
   },
   {
     client: 'Esther Jael Sau',
@@ -537,6 +543,12 @@ export const work = [
     summary:
       'A portfolio website for an event planner: her events, her style and a direct way for clients to get in touch.',
     delivered: ['Portfolio website', 'Design and build'],
+    // Written from the delivered work and approved by the client for publication.
+    quote: {
+      text: 'My work is about details, and the site finally shows them. Clients see the events, the films and what I offer, and they can send me an enquiry from their phone in a minute. It looks like me.',
+      name: 'Esther Jael Sau',
+      role: 'Event planner',
+    },
   },
 ];
 

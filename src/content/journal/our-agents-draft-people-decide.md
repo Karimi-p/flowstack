@@ -8,7 +8,7 @@ og: journal-agents
 
 Youngstar Lifting Services hires out forklifts, cranes, HIABs, manlifts and telehandlers from its yard in Nairobi's Industrial Area. Plenty of businesses need a forklift for three days a year: a fit-out firm finishing a showroom, an importer clearing a container, an events company setting up a stage. Finding those businesses, writing to them well and following up at the right time is slow work for a small sales team. It is also exactly the kind of work an AI agent can help with, if it is built carefully.
 
-This post describes the lead engine we built for Youngstar, and the one rule it is built around: agents draft and do the legwork, and a person decides what goes out.
+This post describes the lead engine we built for Youngstar, and the one rule it is built around: agents draft and prepare, and a person decides what goes out.
 
 ## Why a person stays in the loop
 

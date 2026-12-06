@@ -10,9 +10,9 @@ const action = endpoint || `mailto:${company.email}?subject=${encodeURIComponent
 const topics = [...services.map((s) => s.title), ...products.map((p) => p.name), 'Something else'];
 const next = [
   { title: 'You send a short message', body: 'What your business does, what is slow or broken, and how you handle it today.' },
-  { title: 'We reply with a plain answer', body: 'Either some questions, or an honest “this is not for us” with a pointer to someone who can help.' },
+  { title: 'We reply', body: 'Usually with a few questions. If it isn’t work we do well, we’ll tell you and suggest someone who does.' },
   { title: 'A call or a meeting', body: 'On WhatsApp or a phone call, or in person in Nairobi. We look at how the work runs now.' },
-  { title: 'A written proposal', body: 'What we will build, what it will not do, the price and the dates. Nothing starts until you agree.' },
+  { title: 'A written proposal', body: 'What we’ll build, what it will not do, the price and the dates. Nothing starts until you agree.' },
 ];
 ---
 <Base
@@ -197,7 +197,7 @@ const next = [
         });
         if (!response.ok) throw new Error(String(response.status));
         form.reset();
-        status.textContent = 'Message sent. We will reply on the number you gave.';
+        status.textContent = 'Message sent. We’ll reply on the number you gave.';
       } catch {
         status.textContent = 'The message did not send. Your details are still in the form; send them on WhatsApp or by email instead.';
         prepare(text);
