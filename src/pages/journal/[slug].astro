@@ -1,0 +1,237 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { company, products } from '../../data/site';
+import { formatDate, getPosts, readingMinutes, type Post } from '../../lib/journal';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const site = Astro.site ?? new URL('https://karlion.vercel.app');
+const url = new URL(`/journal/${post.id}/`, site).href;
+const product = products.find((p) => p.slug === post.data.product);
+const minutes = readingMinutes(post.body);
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.published.toISOString(),
+    dateModified: (post.data.updated ?? post.data.published).toISOString(),
+    author: { '@type': 'Person', name: company.founder },
+    publisher: { '@id': new URL('/#organization', site).href },
+    mainEntityOfPage: url,
+    image: new URL(`/og/${post.data.og}.png`, site).href,
+    keywords: post.data.tags.join(', '),
+  },
+];
+---
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  og={post.data.og}
+  jsonLd={ld}
+  article={{ published: post.data.published, tags: post.data.tags }}
+>
+  <article aria-labelledby="post-title">
+    <header class="dark post-head">
+      <div class="wrap head-inner">
+        <p class="crumb"><a href="/journal/">Journal</a></p>
+        <h1 id="post-title">{post.data.title}</h1>
+        <p class="lede">{post.data.description}</p>
+        <p class="byline">
+          By {company.founder}, <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time>.
+          {' '}{minutes} min read.
+        </p>
+        <ul class="tags" aria-label="Tags">
+          {post.data.tags.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div class="wrap body-wrap">
+      <div class="prose post-body">
+        <Content />
+      </div>
+      <aside class="side" aria-label="About this post">
+        {product && (
+          <div class="side-block">
+            <p class="side-title">The product</p>
+            <p><a href={`/products/${product.slug}/`}>{product.name}</a>: {product.summary}</p>
+          </div>
+        )}
+        <div class="side-block">
+          <p class="side-title">Want something like this built?</p>
+          <p><a href={company.whatsapp} rel="noopener">WhatsApp {company.phoneDisplay}</a></p>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <nav class="band band--shade pager" aria-label="More posts">
+    <div class="wrap pager-grid">
+      {newer ? (
+        <a class="pager-link" href={`/journal/${newer.id}/`} rel="prev"><span>Newer</span>{newer.data.title}</a>
+      ) : <span></span>}
+      {older ? (
+        <a class="pager-link older" href={`/journal/${older.id}/`} rel="next"><span>Older</span>{older.data.title}</a>
+      ) : <span></span>}
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .post-head {
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .head-inner {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .head-inner h1 {
+    font-size: clamp(2.125rem, 1rem + 3.8vw, 4rem);
+    max-width: 20ch;
+    letter-spacing: -0.035em;
+  }
+  .head-inner p + p {
+    margin-top: 0;
+  }
+  .crumb a,
+  .byline {
+    color: var(--on-forest-muted);
+  }
+  .tags {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tags li {
+    font-size: 0.875rem;
+    border: 1px solid rgb(184 186 211 / 0.4);
+    border-radius: 4px;
+    padding: 0.1rem 0.55rem;
+  }
+  .body-wrap {
+    display: grid;
+    gap: 3rem 5rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+  @media (min-width: 64em) {
+    .body-wrap {
+      grid-template-columns: minmax(0, 42rem) minmax(0, 18rem);
+      justify-content: space-between;
+    }
+  }
+  .post-body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  .post-body :global(h2) {
+    font-size: var(--step-2);
+    margin-top: 2.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .post-body :global(p + p) {
+    margin-top: 1.1em;
+  }
+  .post-body :global(ul),
+  .post-body :global(ol) {
+    margin: 1.1em 0;
+    padding-left: 1.25em;
+  }
+  .post-body :global(li + li) {
+    margin-top: 0.5em;
+  }
+  .post-body :global(li::marker) {
+    color: var(--umber);
+  }
+  .post-body :global(code) {
+    background: var(--paper-2);
+    padding: 0.08em 0.35em;
+    border-radius: 3px;
+  }
+  .post-body :global(a) {
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+  }
+  .post-body :global(strong) {
+    font-weight: 680;
+  }
+  .side {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  @media (min-width: 64em) {
+    .side {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+  .side-block {
+    border-top: 3px solid var(--ink);
+    padding-top: 0.9rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+  }
+  .side-block p + p {
+    margin-top: 0;
+  }
+  .side-title {
+    font-weight: 680;
+  }
+  .pager-grid {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+  @media (min-width: 48em) {
+    .pager-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pager-link {
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--step-1);
+    font-weight: 660;
+    line-height: 1.3;
+    text-decoration: none;
+    border-top: 3px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .pager-link span {
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--stone);
+  }
+  .pager-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .older {
+    text-align: right;
+  }
+  @media (max-width: 47.99em) {
+    .older {
+      text-align: left;
+    }
+  }
+</style>
