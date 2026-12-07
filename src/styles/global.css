@@ -1,4 +1,14 @@
 @font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url('/fonts/bricolage-grotesque-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-display: swap;
@@ -53,6 +63,10 @@
   --on-forest-muted: #b8bad3; /* silver text on dark */
   --line-dark: rgb(184 186 211 / 0.2);
 
+  /* Type: Bricolage Grotesque for headings (slightly condensed, ink-trap details that read as made, not default),
+     Schibsted Grotesk for reading, JetBrains Mono only where the content is machine output. Both grotesks share
+     a humanist skeleton, so they rhyme; width and weight keep them apart. */
+  --display: 'Bricolage Grotesque', 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -109,6 +123,8 @@ h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--display);
+  font-stretch: 88%;
   font-weight: 720;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -404,4 +420,26 @@ a:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* Glass: used in three places only (header, the agent panel, the chat). Frosted over the night field,
+   solid fallback where the browser cannot blur. */
+.glass {
+  background: rgb(35 40 98 / 0.42);
+  border: 1px solid rgb(239 238 246 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 40px 80px -40px rgb(0 0 0 / 0.75);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--panel); }
+}
+/* The night field: two pools of light, violet for 11 and gold for 8, behind glass. */
+.night-field {
+  background:
+    radial-gradient(42rem 30rem at 82% 22%, rgb(91 79 196 / 0.42), transparent 70%),
+    radial-gradient(34rem 26rem at 64% 92%, rgb(232 180 34 / 0.2), transparent 70%),
+    radial-gradient(60rem 40rem at -10% 110%, rgb(28 32 80 / 0.9), transparent 70%),
+    var(--forest-deep);
 }
