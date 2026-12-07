@@ -33,7 +33,7 @@ const ld = [
 const whatsappText = encodeURIComponent(`Hello Karlion, I would like to know more about ${p.name}.`);
 ---
 <Base title={p.name} og={p.slug} description={`${p.name}: ${p.summary}`} jsonLd={ld}>
-  <div class="dark head">
+  <div class="dark night-field head">
     <div class="wrap page-head">
       <p class="crumb"><a href="/products/">Products</a></p>
       <span class:list={['status', `status--${p.status}`]}>{p.status === 'live' ? 'Live' : 'In development'}</span>
