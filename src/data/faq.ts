@@ -18,6 +18,7 @@ export const faq: { group: string; items: Question[] }[] = [
           'Every quote is written for the project. We don’t have a price list for custom work, because a shop system for one branch and a CRM with agents for a sales team are very different jobs.',
           'After a first conversation we send a written proposal: what we’ll build, what it will not do, what it costs, how payment is split and when you’ll see working pieces. Nothing starts until you agree to it.',
           'For our own products, such as DukaFlow, ask us for the current plan for your business.',
+          'Running a system after launch is priced separately, as a monthly care plan. Our care plans page lists estimated charges and what each one covers.',
         ],
       },
       {
@@ -48,6 +49,7 @@ export const faq: { group: string; items: Question[] }[] = [
         a: [
           'Most of what we build runs on Vercel for the web app and Supabase (PostgreSQL) for the database. Some systems, such as Micro-NOC, run on a server you own with Docker.',
           'We tell you in the proposal where your data will live and what that costs each month, so there are no surprise bills.',
+          'Business use needs paid hosting plans: free tiers forbid commercial use or pause the database when it goes quiet. We pass those subscriptions on at cost, in your name where possible.',
         ],
       },
     ],

@@ -44,6 +44,7 @@ const steps = [
             <p>{s.body}</p>
             {s.slug === 'agents' && <p><a class="text-link" href="/agents/">See the agents we run</a></p>}
             {s.slug === 'software' && <p><a class="text-link" href="/products/">See our own products</a></p>}
+            {s.slug === 'care' && <p><a class="text-link" href="/care/">See care plans and estimated charges</a></p>}
           </div>
           <ul class="ticks">
             {s.includes.map((i) => <li>{i}</li>)}

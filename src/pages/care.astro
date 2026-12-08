@@ -1,0 +1,461 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+
+const reasons = [
+  {
+    title: 'Systems cost money every month',
+    body: 'Hosting, the database, automations and the domain are monthly or yearly subscriptions. They are paid whether the business had a good month or a slow one, so the fee that covers them has to be fixed too.',
+  },
+  {
+    title: 'Things break when nobody is watching',
+    body: 'An email server changes a setting, a provider has an outage, a form stops sending. Caught in thirty minutes it is a small fix. Found a week later by a customer, it is lost work and lost trust.',
+  },
+  {
+    title: 'Lost data is the expensive kind of downtime',
+    body: 'Invoices, client records and job history cannot be rebuilt from memory. Backups only help if someone checks they ran and that they can be restored.',
+  },
+];
+
+const plans = [
+  {
+    id: 'website-care',
+    name: 'Website Care',
+    price: 'KES 2,500',
+    per: 'a month',
+    fit: 'Business websites and portfolio sites.',
+    includes: [
+      'Hosting set up and kept on the right plan',
+      'Domain and SSL certificate renewals tracked',
+      'Uptime checks, with an alert to us if the site goes down',
+      'Small text and photo changes, up to 30 minutes a month',
+      'Security headers and dependency updates',
+      'A short check each month that forms and WhatsApp links still work',
+    ],
+    response: 'Reply within one working day.',
+  },
+  {
+    id: 'systems-care',
+    name: 'Systems Care',
+    price: 'From KES 15,000',
+    per: 'a month',
+    fit: 'CRMs, point of sale, booking and rental systems, and the automations around them.',
+    includes: [
+      'Everything in Website Care',
+      'Every service checked every 30 minutes, with alerts by Slack and email',
+      'An alert the moment any automation fails, naming the step and the error',
+      'Nightly backups, plus a full weekly copy kept outside the main database',
+      'Security fixes, database advisories and access reviews',
+      'Bug fixes, and up to 4 hours of changes or small features a month',
+      'A short review every quarter: what ran, what failed, what to improve',
+    ],
+    response: 'Same working day for anything that stops the business; one working day for the rest.',
+  },
+  {
+    id: 'growth',
+    name: 'Growth',
+    price: 'From 5%',
+    per: 'of revenue from the leads we bring',
+    fit: 'Businesses that want us to find and follow up customers, not only run the systems.',
+    includes: [
+      'Prospect research and first-contact emails, approved by a person before anything is sent',
+      'Follow-ups, website chat leads and reply tracking',
+      'Every lead tagged with where it came from, in your own CRM',
+      'A monthly statement from the CRM showing the jobs and money from those leads',
+      'A small monthly minimum, from KES 10,000, agreed in the proposal',
+    ],
+    response: 'Weekly activity summary; monthly statement by the 5th.',
+  },
+];
+
+const costs = [
+  {
+    item: 'Web hosting (Vercel Pro)',
+    price: 'About $20 a month',
+    why: 'The free plan is for personal, non-commercial projects only. A business site or app needs the paid plan.',
+  },
+  {
+    item: 'Database (Supabase Pro)',
+    price: 'About $25 a month',
+    why: 'Free databases pause after a week without activity and have no restorable backups. Records that hold money and clients need the paid plan.',
+  },
+  {
+    item: 'Automations (n8n Cloud)',
+    price: 'About $24 to $60 a month',
+    why: 'Billed by how many times automations run. A system that checks for invoices to send every few minutes needs the larger plan.',
+  },
+  {
+    item: 'Domain name (.co.ke)',
+    price: 'About KES 1,000 to 1,800 a year',
+    why: 'Paid in the business’s own name, so the address always belongs to the business.',
+  },
+  {
+    item: 'AI models and web search',
+    price: 'Usually free to a few dollars a month',
+    why: 'Free tiers cover most small businesses. We add a backup model so the assistant keeps working if one provider is down.',
+  },
+];
+
+const setups = [
+  {
+    name: 'Standard',
+    monthly: 'About KES 13,700 a month',
+    yearly: 'about KES 164,000 a year',
+    body: 'Fully managed providers for hosting, database and automations. The least that can go wrong, and the least of our time spent keeping servers healthy.',
+  },
+  {
+    name: 'Lean',
+    monthly: 'About KES 4,100 a month',
+    yearly: 'about KES 49,500 a year',
+    body: 'Free business-grade hosting, the paid database, and automations on a small server of your own. Around 70% cheaper; we look after the server as part of the care plan.',
+  },
+];
+
+const terms = [
+  'Karlion sends one invoice a month, due by the 10th. Paying for a year up front gives two months free.',
+  'Subscriptions are opened in your business’s name where the provider allows it. Where they are not, we bill them at cost with the provider’s receipt attached.',
+  'Your data is yours. If you leave, we hand over the data, the accounts and the documentation within 14 days.',
+  'Either side can end a plan with 30 days’ notice.',
+  'Work beyond the hours in a plan is KES 2,000 an hour, quoted and agreed before we start.',
+  'Prices converted from US dollars use about KES 129 to the dollar; the actual bill follows the exchange rate on the day.',
+];
+
+const excluded = [
+  'New modules, redesigns and large features, which get their own written quote',
+  'Advertising spend on Google or Facebook, paid by you directly',
+  'Price rises by the hosting providers, which we pass on with notice',
+  'Hardware such as tablets, receipt printers and routers',
+];
+---
+<Base
+  title="Care plans"
+  og="services"
+  description="Monthly care plans from Karlion: hosting, monitoring, backups, security fixes and support for websites and business systems in Kenya, with estimated charges and running costs shown openly."
+>
+  <div class="dark night-field">
+    <div class="wrap page-head">
+      <h1>Care plans</h1>
+      <p class="lede">
+        One monthly fee that keeps your website or business system running, watched and backed up, with the running costs shown openly
+        instead of as surprise bills.
+      </p>
+    </div>
+  </div>
+
+  <section class="band" aria-labelledby="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="why">Why a launch is not the end of the bill</h2>
+        <p class="lede">A system that handles your customers and your money needs looking after every month, not only when it breaks.</p>
+      </div>
+      <div class="reasons">
+        {reasons.map((r) => (
+          <div class="reason">
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--shade" aria-labelledby="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plans">The plans</h2>
+        <p class="lede">
+          Estimated charges. Your proposal confirms the exact figure once we have seen what you run.
+        </p>
+      </div>
+      <div class="plans">
+        {plans.map((p) => (
+          <article class="plan" id={p.id} aria-labelledby={`${p.id}-name`}>
+            <h3 id={`${p.id}-name`}>{p.name}</h3>
+            <p class="price"><strong>{p.price}</strong> <span>{p.per}</span></p>
+            <p class="fit">{p.fit}</p>
+            <ul class="ticks">
+              {p.includes.map((i) => <li>{i}</li>)}
+            </ul>
+            <p class="response"><span>Response</span> {p.response}</p>
+          </article>
+        ))}
+      </div>
+      <p class="note">Subscriptions such as hosting and the database are not inside these fees. They are listed below and passed on at cost.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="costs">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="costs">Running costs, passed on at cost</h2>
+        <p class="lede">
+          These go to the providers, not to us. We list them so you know what you are paying for and why the free versions are not enough
+          for a business.
+        </p>
+      </div>
+      <div class="table-scroll" role="region" aria-labelledby="costs" tabindex="0">
+        <table class="costs">
+          <thead>
+            <tr><th scope="col">What</th><th scope="col">Typical cost</th><th scope="col">Why it is needed</th></tr>
+          </thead>
+          <tbody>
+            {costs.map((c) => (
+              <tr><th scope="row">{c.item}</th><td>{c.price}</td><td>{c.why}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="setups-title">Two ways to host a business system</h3>
+      <div class="setups">
+        {setups.map((s) => (
+          <div class="setup">
+            <h4>{s.name}</h4>
+            <p class="setup-cost"><strong>{s.monthly}</strong>, {s.yearly}</p>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note">Figures are for a typical setup of a website, a CRM and its automations. A website alone usually needs only the domain and a free business-grade host.</p>
+    </div>
+  </section>
+
+  <section class="band dark dark--sapphire" aria-labelledby="example">
+    <div class="wrap example">
+      <div>
+        <h2 id="example">What it adds up to</h2>
+        <p class="lede">A business running a website, a CRM with invoicing, and automations for reminders and leads.</p>
+      </div>
+      <dl class="sum">
+        <div><dt>Systems Care</dt><dd>KES 15,000</dd></div>
+        <div><dt>Subscriptions, Lean to Standard</dt><dd>KES 4,100 to 13,700</dd></div>
+        <div class="total"><dt>Each month</dt><dd>About KES 19,000 to 29,000</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="terms">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="terms">How billing works</h2>
+        <ul class="ticks">
+          {terms.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 id="excluded">Not included</h2>
+        <ul class="ticks">
+          {excluded.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--shade" aria-labelledby="start">
+    <div class="wrap start">
+      <h2 id="start">Want a care plan quoted for your system?</h2>
+      <div class="btn-row">
+        <a class="btn" href={company.whatsapp} rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn--plain" href="/contact/">Use the contact form</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .reasons {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .reason {
+    border-top: 3px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .reason h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.5rem;
+  }
+  .reason p {
+    color: var(--stone);
+  }
+  .plans {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    align-items: start;
+  }
+  .plan {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .plan#systems-care {
+    border: 2px solid var(--ink);
+  }
+  .plan h3 {
+    font-size: var(--step-2);
+  }
+  .price {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .price strong {
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    display: block;
+  }
+  .price span {
+    color: var(--stone);
+  }
+  .fit {
+    color: var(--stone);
+    margin: 0;
+  }
+  .plan .ticks {
+    line-height: 1.5;
+  }
+  .response {
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--step--1);
+  }
+  .response span {
+    font-weight: 600;
+    margin-right: 0.35rem;
+  }
+  .note {
+    margin-top: 1.5rem;
+    color: var(--stone);
+    font-size: var(--step--1);
+    max-width: 48em;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .costs {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: var(--step-0);
+  }
+  .costs th,
+  .costs td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .costs thead th {
+    font-size: var(--step--1);
+    color: var(--stone);
+    font-weight: 600;
+    border-bottom: 2px solid var(--ink);
+  }
+  .costs tbody th {
+    font-weight: 600;
+    width: 26%;
+  }
+  .costs td:nth-child(2) {
+    white-space: nowrap;
+    width: 22%;
+  }
+  .costs td:last-child {
+    color: var(--stone);
+  }
+  .setups-title {
+    font-size: var(--step-2);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    margin-bottom: 1.25rem;
+  }
+  .setups {
+    display: grid;
+    gap: 1.5rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .setup {
+    border-top: 3px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .setup h4 {
+    font-size: var(--step-1);
+    margin-bottom: 0.35rem;
+  }
+  .setup-cost {
+    margin-top: 0;
+  }
+  .setup p:last-child {
+    color: var(--stone);
+  }
+  .example {
+    display: grid;
+    gap: 2rem 4rem;
+    align-items: center;
+  }
+  @media (min-width: 60em) {
+    .example {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .sum {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .sum div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .sum dt {
+    color: var(--on-forest-muted);
+  }
+  .sum dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+  .sum .total {
+    border-bottom: 0;
+    border-top: 2px solid var(--signal);
+    margin-top: 0.25rem;
+  }
+  .sum .total dt,
+  .sum .total dd {
+    color: var(--on-forest);
+    font-size: var(--step-1);
+  }
+  .sum .total dd {
+    color: var(--signal);
+  }
+  .two-col {
+    display: grid;
+    gap: 2.5rem 4rem;
+  }
+  @media (min-width: 60em) {
+    .two-col {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+  .two-col h2 {
+    font-size: var(--step-2);
+    margin-bottom: 1rem;
+  }
+  .two-col .ticks {
+    line-height: 1.55;
+  }
+  .start {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>

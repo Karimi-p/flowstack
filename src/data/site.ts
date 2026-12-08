@@ -384,6 +384,12 @@ export const services = [
     includes: ['MikroTik routing and firewall', 'Link and device monitoring', 'Outage response', 'Network documentation'],
   },
   {
+    slug: 'care',
+    title: 'Care plans: hosting, monitoring and support',
+    body: 'Once a system is live, someone has to keep it running: paying for hosting, watching for failures, backing up data, applying security fixes and making small changes. A care plan makes that one predictable monthly fee instead of surprise bills.',
+    includes: ['Hosting and subscriptions managed for you', 'Monitoring and failure alerts', 'Nightly and weekly off-site backups', 'Fixes and small changes each month'],
+  },
+  {
     slug: 'websites',
     title: 'Websites for businesses',
     body: 'Fast, plain-spoken websites that tell customers what you do and make it easy to call, WhatsApp or ask for a quote. Built to load well on a phone over a mobile connection.',
@@ -572,6 +578,7 @@ export const nav = [
 
 export const footerNav = [
   ...nav,
+  { href: '/care/', label: 'Care plans' },
   { href: '/faq/', label: 'Questions' },
   { href: '/security/', label: 'Security' },
   { href: '/contact/', label: 'Contact' },
