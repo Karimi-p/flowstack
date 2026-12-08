@@ -385,9 +385,9 @@ export const services = [
   },
   {
     slug: 'care',
-    title: 'Care plans: hosting, monitoring and support',
+    title: 'Care plans: monitoring, backups and support',
     body: 'Once a system is live, someone has to keep it running: paying for hosting, watching for failures, backing up data, applying security fixes and making small changes. A care plan makes that one predictable monthly fee instead of surprise bills.',
-    includes: ['Hosting and subscriptions managed for you', 'Monitoring and failure alerts', 'Nightly and weekly off-site backups', 'Fixes and small changes each month'],
+    includes: ['Running costs listed openly and managed for you', 'Monitoring and failure alerts', 'Nightly and weekly off-site backups', 'Fixes and small changes each month'],
   },
   {
     slug: 'websites',
