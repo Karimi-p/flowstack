@@ -124,7 +124,7 @@ export const faq: { group: string; items: Question[] }[] = [
         id: 'who',
         q: 'Who will I be working with?',
         a: [
-          'Directly with Peter Karimi Waithaka, who founded Karlion and designs and builds the work. You talk to the person writing the code, not an account manager.',
+          'Directly with Karimi Waithaka, who founded Karlion and designs and builds the work. You talk to the person writing the code, not an account manager.',
         ],
       },
     ],

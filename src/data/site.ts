@@ -24,7 +24,7 @@ export const company = {
   tagline: 'Software, AI agents and networks for Kenyan businesses.',
   description:
     'Karlion is a software engineering company in Nairobi, Kenya. We build business software, AI agents that work under human approval, and network monitoring for shops, landlords, ISPs and contractors.',
-  founder: 'Peter Karimi Waithaka',
+  founder: 'Karimi Waithaka',
   email: 'karimipeter350@gmail.com',
   phoneDisplay: '+254 769 234 247',
   phoneE164: '+254769234247',
