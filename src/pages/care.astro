@@ -70,44 +70,49 @@ const plans = [
 
 const costs = [
   {
-    item: 'Web hosting (Vercel Pro)',
-    price: 'About $20 a month',
-    why: 'The free plan is for personal, non-commercial projects only. A business site or app needs the paid plan.',
+    item: 'Domain, business email and DNS',
+    price: 'About KES 3,000 to 15,000 a year',
+    why: 'Keeps the .co.ke or .com address and the business email addresses (info@, accounts@) working. First-year offers often double on renewal, so we budget for the renewal price. Registered in the business’s own name.',
   },
   {
-    item: 'Database (Supabase Pro)',
-    price: 'About $25 a month',
-    why: 'Free databases pause after a week without activity and have no restorable backups. Records that hold money and clients need the paid plan.',
+    item: 'Web hosting or servers',
+    price: 'Free to about KES 3,000 a month',
+    why: 'A brochure website can run on free business-grade hosting. Apps with logins, payments or steady traffic need a paid plan, and many free plans forbid commercial use.',
   },
   {
-    item: 'Automations (n8n Cloud)',
-    price: 'About $24 to $60 a month',
-    why: 'Billed by how many times automations run. A system that checks for invoices to send every few minutes needs the larger plan.',
+    item: 'Database and file storage',
+    price: 'About KES 0 to 5,000 a month',
+    why: 'Anything that stores customers, stock or money needs a paid database with restorable backups. Free tiers can pause when quiet or keep no backups.',
   },
   {
-    item: 'Domain name (.co.ke)',
-    price: 'About KES 1,000 to 1,800 a year',
-    why: 'Paid in the business’s own name, so the address always belongs to the business.',
+    item: 'Automations and integrations',
+    price: 'About KES 0 to 8,000 a month',
+    why: 'Reminders, follow-ups, reports and links between systems run on an automation service or a small server. The cost depends on how often they run.',
   },
   {
-    item: 'AI models and web search',
-    price: 'Usually free to a few dollars a month',
-    why: 'Free tiers cover most small businesses. We add a backup model so the assistant keeps working if one provider is down.',
+    item: 'Messaging: SMS, WhatsApp, bulk email',
+    price: 'Pay as you use',
+    why: 'Charged per message by the provider. Many small businesses send only a few hundred a month.',
+  },
+  {
+    item: 'AI, payments, maps and other services',
+    price: 'Free tiers to pay as you use',
+    why: 'Each has its own pricing. We use free tiers where they are enough, tell you when they are not, and add a backup where one provider going down would stop the system.',
   },
 ];
 
 const setups = [
   {
-    name: 'Standard',
-    monthly: 'About KES 13,700 a month',
-    yearly: 'about KES 164,000 a year',
-    body: 'Fully managed providers for hosting, database and automations. The least that can go wrong, and the least of our time spent keeping servers healthy.',
+    name: 'Fully managed',
+    monthly: 'About KES 10,000 to 15,000 a month',
+    yearly: 'for a website plus a business system',
+    body: 'Hosting, database and automations all on managed providers. The least that can go wrong, and the least of our time spent keeping servers healthy.',
   },
   {
     name: 'Lean',
-    monthly: 'About KES 4,100 a month',
-    yearly: 'about KES 49,500 a year',
-    body: 'Free business-grade hosting, the paid database, and automations on a small server of your own. Around 70% cheaper; we look after the server as part of the care plan.',
+    monthly: 'About KES 4,000 to 6,000 a month',
+    yearly: 'for the same setup',
+    body: 'Free business-grade hosting where allowed, a paid database, and automations on a small server of your own. Cheaper; we look after the server as part of the care plan.',
   },
 ];
 
@@ -117,8 +122,7 @@ const terms = [
   'Your data is yours. If you leave, we hand over the data, the accounts and the documentation within 14 days.',
   'Either side can end a plan with 30 days’ notice.',
   'Work beyond the hours in a plan is KES 2,000 an hour, quoted and agreed before we start.',
-  'Prices converted from US dollars use about KES 129 to the dollar; the actual bill follows the exchange rate on the day.',
-];
+  ];
 
 const excluded = [
   'New modules, redesigns and large features, which get their own written quote',
@@ -189,8 +193,8 @@ const excluded = [
       <div class="section-head">
         <h2 id="costs">Running costs, passed on at cost</h2>
         <p class="lede">
-          These go to the providers, not to us. We list them so you know what you are paying for and why the free versions are not enough
-          for a business.
+          These go to the providers, not to us, and depend on what your system is built on. Every proposal lists the exact services and
+          amounts, so you know what you are paying for and why the free versions are not enough for a business.
         </p>
       </div>
       <div class="table-scroll" role="region" aria-labelledby="costs" tabindex="0">
@@ -206,7 +210,7 @@ const excluded = [
         </table>
       </div>
 
-      <h3 class="setups-title">Two ways to host a business system</h3>
+      <h3 class="setups-title">Two ways to run a business system</h3>
       <div class="setups">
         {setups.map((s) => (
           <div class="setup">
@@ -216,7 +220,7 @@ const excluded = [
           </div>
         ))}
       </div>
-      <p class="note">Figures are for a typical setup of a website, a CRM and its automations. A website alone usually needs only the domain and a free business-grade host.</p>
+      <p class="note">Ranges, not quotes: the services depend on what is built. A website alone usually needs only the domain and email hosting, plus a free business-grade host. Some providers bill in US dollars, so the shilling amount moves with the exchange rate.</p>
     </div>
   </section>
 
@@ -228,8 +232,8 @@ const excluded = [
       </div>
       <dl class="sum">
         <div><dt>Systems Care</dt><dd>KES 15,000</dd></div>
-        <div><dt>Subscriptions, Lean to Standard</dt><dd>KES 4,100 to 13,700</dd></div>
-        <div class="total"><dt>Each month</dt><dd>About KES 19,000 to 29,000</dd></div>
+        <div><dt>Running costs, Lean to Fully managed</dt><dd>KES 4,000 to 15,000</dd></div>
+        <div class="total"><dt>Each month</dt><dd>About KES 19,000 to 30,000</dd></div>
       </dl>
     </div>
   </section>
